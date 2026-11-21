@@ -12,6 +12,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/landing/Navbar";
+import { backendUrl } from "../lib/constants";
 import "./Dashboard.css";
 
 type Revision = {
@@ -44,6 +45,8 @@ const Dashboard = () => {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+  const [migrationCount, setMigrationCount] = useState<number | null>(null);
+  const [migrationLoadError, setMigrationLoadError] = useState("");
   const [search, setSearch] = useState("");
   const [selectedTag, setSelectedTag] = useState("all");
   const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
@@ -80,7 +83,28 @@ const Dashboard = () => {
       }
     };
 
+    const loadMigrationCount = async () => {
+      try {
+        const response = await axios.get(`${backendUrl}/api/migrate/questions`, {
+          withCredentials: true,
+        });
+        if (!Array.isArray(response.data.data)) {
+          throw new Error("Unexpected response while loading imported questions.");
+        }
+        setMigrationCount(response.data.data.length);
+      } catch (error) {
+        setMigrationLoadError(
+          axios.isAxiosError(error)
+            ? (error.response?.data?.message ?? "Could not load imported questions.")
+            : error instanceof Error
+              ? error.message
+              : "Could not load imported questions.",
+        );
+      }
+    };
+
     void loadQuestions();
+    void loadMigrationCount();
   }, []);
 
   const availableTags = useMemo(
@@ -166,15 +190,34 @@ const Dashboard = () => {
                 Find a problem, remember your approach, and log what you learn.
               </p>
             </div>
-            <button
-              type="button"
-              className="migration-button"
-              onClick={() => navigate("/dashboard/import")}
-            >
-              <FileUp size={16} />
-              Migrate existing sheet
-            </button>
+            <div className="dashboard-action-group">
+              {migrationCount !== null && migrationCount > 0 && (
+                <button
+                  type="button"
+                  className="migration-queue-button"
+                  onClick={() => navigate("/dashboard/migrations")}
+                >
+                  <FileUp size={16} />
+                  Review imported
+                  <span>{migrationCount}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                className="migration-button"
+                onClick={() => navigate("/dashboard/import")}
+              >
+                <FileUp size={16} />
+                Import questions
+              </button>
+            </div>
           </div>
+
+          {migrationLoadError && (
+            <div className="dashboard-message error-message" role="alert">
+              {migrationLoadError}
+            </div>
+          )}
 
           <div className="library-toolbar">
             <label className="search-field">

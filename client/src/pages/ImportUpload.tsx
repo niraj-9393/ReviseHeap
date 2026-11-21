@@ -1,82 +1,128 @@
+import axios from "axios";
 import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
   FileSpreadsheet,
   FileText,
-  LockKeyhole,
   LoaderCircle,
+  LockKeyhole,
   UploadCloud,
 } from "lucide-react";
-import { Link, Navigate, useLocation } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../components/landing/Navbar";
-import "./ImportFlow.css";
-import axios from "axios";
 import { backendUrl } from "../lib/constants";
-import { useState } from "react";
+import "./ImportFlow.css";
+
+type ImportResponse = {
+  savedCount?: number;
+  totalProblems?: number;
+  message?: string;
+};
 
 const ImportUpload = () => {
-  const [uploadedDocumentName, setUploadedDocumentName] = useState("");
+  const [source, setSource] = useState<"pdf" | "sheet">("pdf");
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [sheetUrl, setSheetUrl] = useState("");
   const [isUploading, setIsUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [uploadError, setUploadError] = useState("");
-  const [isPdf,setIsPdf] = useState(true);
-  const [sheetUrl,setSheetUrl] = useState("");
+  const progressTimer = useRef<number | null>(null);
   const location = useLocation();
+  const navigate = useNavigate();
   const consentAccepted = (
     location.state as { consentAccepted?: boolean } | null
   )?.consentAccepted;
 
+  useEffect(
+    () => () => {
+      if (progressTimer.current !== null) {
+        window.clearInterval(progressTimer.current);
+      }
+    },
+    [],
+  );
+
   if (!consentAccepted) {
     return <Navigate to="/dashboard/import" replace />;
   }
- const handleGoogleSheetMigration = async() =>{
-   try {
-    if(!sheetUrl){
-      console.log("paste a google sheet url")
-    }
-    const response = await axios.post(`${backendUrl}/api/migrate/googleSheet/upload`,
-      {googleSheetUrl:sheetUrl},
-      {withCredentials:true}
-    )
-    console.log(response)
-   } catch (error) {
-    console.log(error);
-   }
- }
-  const handleUploadSheet = async (
-    event: React.FormEvent<HTMLFormElement>,
-  ) => {
-    event.preventDefault();
+
+  const startImport = async () => {
     setUploadError("");
 
-    const formData = new FormData(event.currentTarget);
-    const selectedFile = formData.get("sheet");
-    if (!(selectedFile instanceof File) || selectedFile.size === 0) {
-      setUploadError("Choose a document before uploading.");
+    if (source === "pdf" && !selectedFile) {
+      setUploadError("Choose a PDF before starting the import.");
       return;
     }
 
-    setIsUploading(true);
-    try {
-      const response = await axios.post(
-        `${backendUrl}/api/migrate/pdf/upload`,
-        formData,
-        { withCredentials: true },
-      );
-      const originalName: unknown = response.data?.file?.originalname;
-      if (typeof originalName !== "string" || !originalName) {
-        throw new Error("The server did not confirm the uploaded document.");
+    if (source === "sheet") {
+      let parsedUrl: URL;
+      try {
+        parsedUrl = new URL(sheetUrl.trim());
+      } catch {
+        setUploadError("Enter a valid Google Sheets link.");
+        return;
       }
-      setUploadedDocumentName(originalName);
+      if (
+        parsedUrl.hostname !== "docs.google.com" ||
+        !parsedUrl.pathname.includes("/spreadsheets/d/")
+      ) {
+        setUploadError("Enter a valid Google Sheets link.");
+        return;
+      }
+    }
+
+    setIsUploading(true);
+    setUploadProgress(0);
+    progressTimer.current = window.setInterval(() => {
+      setUploadProgress((progress) => Math.min(progress + 3, 90));
+    }, 250);
+
+    try {
+      let response;
+      if (source === "pdf") {
+        const formData = new FormData();
+        if (!selectedFile) {
+          throw new Error("Choose a PDF before starting the import.");
+        }
+        formData.append("sheet", selectedFile);
+        response = await axios.post<ImportResponse>(
+          `${backendUrl}/api/migrate/pdf/upload`,
+          formData,
+          { withCredentials: true },
+        );
+      } else {
+        response = await axios.post<ImportResponse>(
+          `${backendUrl}/api/migrate/googleSheet/upload`,
+          { googleSheetUrl: sheetUrl.trim() },
+          { withCredentials: true },
+        );
+      }
+
+      setUploadProgress(100);
+      await new Promise((resolve) => window.setTimeout(resolve, 350));
+      navigate("/dashboard/migrations", {
+        state: {
+          importedCount: response.data.savedCount ?? 0,
+          totalProblems: response.data.totalProblems ?? 0,
+          sourceLabel: source === "pdf" ? selectedFile?.name : "Google Sheets",
+        },
+      });
     } catch (error) {
       setUploadError(
         axios.isAxiosError(error)
-          ? (error.response?.data?.message ?? "Could not upload the document.")
+          ? (error.response?.data?.message ?? "Could not import the questions.")
           : error instanceof Error
             ? error.message
-            : "Could not upload the document.",
+            : "Could not import the questions.",
       );
+      setUploadProgress(0);
     } finally {
+      if (progressTimer.current !== null) {
+        window.clearInterval(progressTimer.current);
+        progressTimer.current = null;
+      }
       setIsUploading(false);
     }
   };
@@ -97,7 +143,7 @@ const ImportUpload = () => {
             </span>
             <span className="step-connector" />
             <span className="step-current">
-              <span>2</span> Upload
+              <span>2</span> Choose source
             </span>
           </div>
 
@@ -108,103 +154,136 @@ const ImportUpload = () => {
             <div className="import-eyebrow">YOUR QUESTION LIBRARY</div>
             <h1>Bring your questions along.</h1>
             <p>
-              Choose a document to get your question library ready to import.
-              Your questions will be saved to your dashboard.
+              Import a PDF or Google Sheet. We’ll find new questions and add
+              them to your review queue.
             </p>
           </div>
-          
-          {isPdf &&<div className="upload-dropzone">
-            <div className="upload-cloud-icon">
-              <UploadCloud size={25} />
-            </div>
-            <h2>Upload a document</h2>
-            <p>Drop your PDF or spreadsheet here</p>
 
-            <form
-              className="upload-form"
-              onSubmit={handleUploadSheet}
-              method="post"
-              encType="multipart/form-data"
+          <div className="import-source-choices" aria-label="Choose an import source">
+            <button
+              className={`import-source-choice ${source === "pdf" ? "is-selected" : ""}`}
+              type="button"
+              aria-pressed={source === "pdf"}
+              onClick={() => {
+                setSource("pdf");
+                setUploadError("");
+              }}
+              disabled={isUploading}
             >
-              <input
-                className="upload-select-button"
-                type="file"
-                name="sheet"
-                accept=".pdf,.csv,.xls,.xlsx"
-                disabled={isUploading}
-                required
-              />
-              <button
-                className="import-primary-button"
-                type="submit"
-                disabled={isUploading}
-              >
-                {isUploading ? (
-                  <>
-                    <LoaderCircle className="upload-loading-icon" size={16} />
-                    Uploading...
-                  </>
-                ) : (
-                  "Upload document"
-                )}
-              </button>
-            </form>
-          </div>}
-           {!isPdf && 
-           <div className="upload-dropzone">
-<div className="sheet-url-wrapper">
-  <textarea
-    className="sheet-url-area"
-    placeholder="Paste your Google Sheets link here..."
-    value={sheetUrl}
-    onChange={(e) => setSheetUrl(e.target.value)}
-    rows={4}
-    spellCheck={false}
-  />
+              <span className="import-source-choice-icon"><FileText size={19} /></span>
+              <span>
+                <strong>PDF document</strong>
+                <small>Upload one PDF file</small>
+              </span>
+              {source === "pdf" && <CheckCircle2 size={17} />}
+            </button>
+            <button
+              className={`import-source-choice ${source === "sheet" ? "is-selected" : ""}`}
+              type="button"
+              aria-pressed={source === "sheet"}
+              onClick={() => {
+                setSource("sheet");
+                setUploadError("");
+              }}
+              disabled={isUploading}
+            >
+              <span className="import-source-choice-icon"><FileSpreadsheet size={19} /></span>
+              <span>
+                <strong>Google Sheets</strong>
+                <small>Paste a sharing link</small>
+              </span>
+              {source === "sheet" && <CheckCircle2 size={17} />}
+            </button>
+          </div>
 
-  <span className="sheet-url-hint">
-    Supports Google Sheets sharing links
-  </span>
-</div>          </div>
-           }
+          {source === "pdf" ? (
+            <div className="upload-dropzone">
+              <div className="upload-cloud-icon">
+                <UploadCloud size={25} />
+              </div>
+              <h2>{selectedFile ? "PDF ready to import" : "Choose one PDF"}</h2>
+              <p>Only one PDF is processed at a time.</p>
+              <label className="upload-select-button">
+                {selectedFile ? "Choose a different PDF" : "Select PDF"}
+                <input
+                  type="file"
+                  name="sheet"
+                  accept=".pdf,application/pdf"
+                  disabled={isUploading}
+                  onChange={(event) => {
+                    setSelectedFile(event.currentTarget.files?.[0] ?? null);
+                    setUploadError("");
+                  }}
+                />
+              </label>
+              {selectedFile && (
+                <div className="selected-import-file" role="status">
+                  <FileText size={16} />
+                  <span>{selectedFile.name}</span>
+                  <CheckCircle2 size={16} />
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="upload-dropzone sheet-import-dropzone">
+              <div className="upload-cloud-icon">
+                <FileSpreadsheet size={25} />
+              </div>
+              <h2>Connect a Google Sheet</h2>
+              <p>Make sure the sheet is shared so it can be read.</p>
+              <label className="sheet-url-label" htmlFor="sheet-url">
+                Google Sheets link
+              </label>
+              <input
+                id="sheet-url"
+                className="sheet-url-input"
+                type="url"
+                placeholder="https://docs.google.com/spreadsheets/d/..."
+                value={sheetUrl}
+                onChange={(event) => {
+                  setSheetUrl(event.target.value);
+                  setUploadError("");
+                }}
+                disabled={isUploading}
+              />
+            </div>
+          )}
+
           {uploadError && (
             <div className="upload-error" role="alert">
               {uploadError}
             </div>
           )}
 
-          {uploadedDocumentName && (
-            <div className="uploaded-document" role="status">
-              <FileText size={20} />
-              <div className="uploaded-document-details">
-                <span>Uploaded document</span>
-                <strong>{uploadedDocumentName}</strong>
+          {isUploading && (
+            <div className="import-progress" role="status" aria-live="polite">
+              <div className="import-progress-heading">
+                <span>Finding and saving questions</span>
+                <strong>{uploadProgress}%</strong>
               </div>
-              <CheckCircle2
-                className="uploaded-document-success"
-                size={19}
-                aria-label="Upload complete"
-              />
+              <div
+                className="import-progress-track"
+                role="progressbar"
+                aria-label="Import progress"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={uploadProgress}
+              >
+                <span style={{ width: `${uploadProgress}%` }} />
+              </div>
+              <small>
+                {uploadProgress < 90
+                  ? "Reading your source and extracting questions…"
+                  : "Saving your questions…"}
+              </small>
             </div>
           )}
-
-          <div className="upload-source-note">
-            <div className="upload-source-item">
-              <FileText size={17} />
-              <button onClick={() => setIsPdf(true)}>PDF documents</button>
-            </div>
-            <div className="upload-source-divider" />
-            <div className="upload-source-item">
-              <FileSpreadsheet size={17} />
-              <button onClick={() => setIsPdf(false)}>Google Sheets</button>
-            </div>
-          </div>
 
           <div className="upload-privacy-note">
             <LockKeyhole size={15} />
             <span>
-              Your uploaded document will appear here after the upload is
-              confirmed.
+              Questions already in your library won’t be added to the queue
+              again.
             </span>
           </div>
 
@@ -213,9 +292,27 @@ const ImportUpload = () => {
               <ArrowLeft size={15} />
               Back
             </Link>
-            <button className="import-primary-button" type="button" onClick={!isPdf?handleGoogleSheetMigration:handleGoogleSheetMigration}>
-              Start import
-              <ArrowRight size={16} />
+            <button
+              className="import-primary-button"
+              type="button"
+              onClick={() => void startImport()}
+              disabled={
+                isUploading ||
+                (source === "pdf" && !selectedFile) ||
+                (source === "sheet" && !sheetUrl.trim())
+              }
+            >
+              {isUploading ? (
+                <>
+                  <LoaderCircle className="upload-loading-icon" size={16} />
+                  Importing…
+                </>
+              ) : (
+                <>
+                  Start import
+                  <ArrowRight size={16} />
+                </>
+              )}
             </button>
           </div>
         </section>

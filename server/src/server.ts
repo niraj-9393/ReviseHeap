@@ -10,6 +10,7 @@ import { toNodeHandler } from "better-auth/node";
 import { auth } from "./utils/auth.js";
 import migrateGooglesheetRouter from "./services/googleSheet-migrate.js"
 import migratePdfSheetRouter from "./services/pdfSheet-migrate.js"
+import migrateQuestionsRouter from "./services/migrateQuestions.js"
 import cors from "cors";
 import { alluser } from "./controller/question.controller.js";
 
@@ -35,6 +36,7 @@ app.use("/api/question", questionRouter);
 app.use("/api/tags", tagRouter);
 app.use("/api/migrate/googleSheet",migrateGooglesheetRouter)
 app.use("/api/migrate/pdf",migratePdfSheetRouter)
+app.use("/api/migrate/questions", migrateQuestionsRouter)
 app.get("/health", (_req, res) => {
   console.log(_req);
   console.log("HEALTH API CALLED");

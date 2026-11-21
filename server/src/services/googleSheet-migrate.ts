@@ -1,10 +1,12 @@
 import axios from "axios";
 import express, { type Request, type Response } from "express";
 import textTOsheet from "../ai-services/makeSheet.js";
+import { authMiddleware } from "../utils/middleware.js";
+import { addMigQuestion } from "./addToMigDb.js";
 
 const router: express.Router = express.Router();
 
-router.post("/upload", async (req: Request, res: Response) => {
+router.post("/upload", authMiddleware, async (req: Request, res: Response) => {
   try {
     const googleSheetUrl = req.body.googleSheetUrl;
     console.log(googleSheetUrl);
@@ -19,13 +21,17 @@ router.post("/upload", async (req: Request, res: Response) => {
     if (aiData.totalProblems == 0) {
       res.status(200).json({
         message: "upload file where dsa question available",
+        savedCount: 0,
+        totalProblems: 0,
       });
       return;
     }
-    // add to db 
-    
+    // add to db
+    const result = await addMigQuestion(req.userId!, aiData.problems);
     res.status(200).json({
-      message: `we succesfull extract ${aiData.totalProblems} question from you sheet`,
+      message: `Saved ${result} of ${aiData.totalProblems} extracted questions`,
+      savedCount: result,
+      totalProblems: aiData.totalProblems,
     });
   } catch (error: any) {
     return res.status(500).json({

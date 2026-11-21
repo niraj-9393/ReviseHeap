@@ -59,33 +59,31 @@ const ImportConsent = () => {
             <div className="workflow-item">
               <span className="workflow-number">01</span>
               <div>
-                <h2>Your imported questions are saved</h2>
+                <h2>Your new questions go to a review queue</h2>
                 <p>
-                  Imported questions will be available in your dashboard so you
-                  can find and revisit them any time.
+                  Questions that are already in your library are skipped. New
+                  questions wait in your review queue until you add a review.
                 </p>
               </div>
             </div>
             <div className="workflow-item">
               <span className="workflow-number">02</span>
               <div>
-                <h2>Only supported questions go to your Heap</h2>
+                <h2>Review before adding questions</h2>
                 <p>
-                  Revision Heap works with LeetCode and GeeksforGeeks through
-                  our Chrome Extension. Questions from other platforms stay in
-                  your dashboard and won’t be added automatically.
+                  Open each question on its platform, then record what you
+                  learned. Saving the review adds it to your question library.
                 </p>
               </div>
             </div>
             <div className="workflow-item">
               <span className="workflow-number">03</span>
               <div>
-                <h2>Review a question when you’re ready</h2>
+                <h2>Your queue stays up to date</h2>
                 <p>
-                  Use <strong>Go to Heap</strong> to open a supported question.
-                  Solve it and submit a review with the extension; after it
-                  submits successfully, the question is added to your Revision
-                  Heap.
+                  Once saved, a question leaves the queue. The dashboard shows
+                  your remaining questions and hides the queue link when you’re
+                  all caught up.
                 </p>
               </div>
             </div>

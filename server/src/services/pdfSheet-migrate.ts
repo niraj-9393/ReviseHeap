@@ -2,9 +2,12 @@ import express, { type Request, type Response } from "express";
 import { upload } from "../middleware/upload.js";
 import { PDFParse } from "pdf-parse";
 import textTOsheet from "../ai-services/makeSheet.js";
+import { authMiddleware } from "../utils/middleware.js";
+import { addMigQuestion } from "./addToMigDb.js";
 const router: express.Router = express.Router();
 router.post(
   "/upload",
+  authMiddleware,
   upload.single("sheet"),
   async (req: Request, res: Response) => {
     try {
@@ -23,17 +26,22 @@ router.post(
       if (aiData.totalProblems == 0) {
         res.status(200).json({
           message: "upload file where dsa question available",
+          savedCount: 0,
+          totalProblems: 0,
         });
         return;
       }
       // add quesiton to db 
-      
+          const result = await addMigQuestion(req.userId!,aiData.problems);
       res.status(200).json({
-        message: `we succesfull extract ${aiData.totalProblems} question from you sheet`,
+        message: `Saved ${result} of ${aiData.totalProblems} extracted questions`,
+        savedCount: result,
+        totalProblems: aiData.totalProblems,
       });
     } catch (error) {
-      res.status(400).json({
-        error: error,
+      console.error("Could not process uploaded PDF:", error);
+      res.status(500).json({
+        message: "Could not process the uploaded PDF",
       });
     }
   },

@@ -1,7 +1,7 @@
 
 import { z } from "zod";
 
-const problemSchema = z.object({
+export const problemSchema = z.object({
   name: z.string().nullable(),
   url: z.string().nullable(),
   difficulty: z.string().nullable(),

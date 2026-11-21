@@ -5,6 +5,7 @@ import Signup from "./pages/Register"
 import Dashboard from "./pages/Dashboard"
 import ImportConsent from "./pages/ImportConsent"
 import ImportUpload from "./pages/ImportUpload"
+import MigrateQuestions from "./pages/MigrateQuestions"
 
 function App() {
 
@@ -17,6 +18,7 @@ function App() {
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/dashboard/import" element={<ImportConsent />} />
       <Route path="/dashboard/import/upload" element={<ImportUpload />} />
+      <Route path="/dashboard/migrations" element={<MigrateQuestions />} />
     </Routes>
     </>
   )
