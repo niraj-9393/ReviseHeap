@@ -1,7 +1,7 @@
 
 import type z from "zod";
-import type { problemSchema } from "../ai-services/sheetStuct.js";
-import { prisma } from "../utils/prisma.js";
+import type { problemSchema } from "../extraction/sheet-struct.js";
+import { prisma } from "../../../utils/prisma.js";
 
 type MigProblems = z.infer<typeof problemSchema>[];
 

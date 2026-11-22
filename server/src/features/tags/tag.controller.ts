@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { prisma } from "../utils/prisma.js";
+import { prisma } from "../../utils/prisma.js";
 
 // later cache all the tag in frontend then search as you type 
 export const getAllTags = async (req: Request, res: Response) => {

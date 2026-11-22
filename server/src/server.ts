@@ -4,15 +4,11 @@ import express, {
   type Request,
   type Response,
 } from "express";
-import questionRouter from "./router/question.routes.js";
-import tagRouter from "./router/tag.routes.js";
+import apiRouter from "./routes/index.js";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./utils/auth.js";
-import migrateGooglesheetRouter from "./services/googleSheet-migrate.js"
-import migratePdfSheetRouter from "./services/pdfSheet-migrate.js"
-import migrateQuestionsRouter from "./services/migrateQuestions.js"
 import cors from "cors";
-import { alluser } from "./controller/question.controller.js";
+import { alluser } from "./features/questions/question.controller.js";
 
 
 const app = express();
@@ -32,11 +28,7 @@ app.use(express.json());
 app.get("/", (_req, res) => {
   res.json({ message: "TypeScript server is running" });
 });
-app.use("/api/question", questionRouter);
-app.use("/api/tags", tagRouter);
-app.use("/api/migrate/googleSheet",migrateGooglesheetRouter)
-app.use("/api/migrate/pdf",migratePdfSheetRouter)
-app.use("/api/migrate/questions", migrateQuestionsRouter)
+app.use("/api", apiRouter);
 app.get("/health", (_req, res) => {
   console.log(_req);
   console.log("HEALTH API CALLED");

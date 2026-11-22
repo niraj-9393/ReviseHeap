@@ -1,6 +1,6 @@
 import express, { type Request, type Response } from "express";
-import { authMiddleware } from "../utils/middleware.js";
-import { prisma } from "../utils/prisma.js";
+import { authMiddleware } from "../../utils/middleware.js";
+import { prisma } from "../../utils/prisma.js";
 
 const router: express.Router = express.Router();
 

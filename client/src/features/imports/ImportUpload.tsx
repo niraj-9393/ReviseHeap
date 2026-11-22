@@ -11,8 +11,8 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import Navbar from "../components/landing/Navbar";
-import { backendUrl } from "../lib/constants";
+import Navbar from "../../components/landing/Navbar";
+import { backendUrl } from "../../lib/constants";
 import "./ImportFlow.css";
 
 type ImportResponse = {

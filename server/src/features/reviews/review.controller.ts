@@ -3,8 +3,8 @@ import {
   getReviewOptions,
   parseReviewOptions,
   saveReviewOptions,
-} from "../services/reviewOptions.js";
-import { prisma } from "../utils/prisma.js";
+} from "./review-options.service.js";
+import { prisma } from "../../utils/prisma.js";
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);

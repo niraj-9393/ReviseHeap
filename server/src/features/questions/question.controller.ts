@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import { createQuestionSchema } from "../types/question.types.js";
-import { prisma } from "../utils/prisma.js";
+import { createQuestionSchema } from "./question.types.js";
+import { prisma } from "../../utils/prisma.js";
 
 export const createQuestion = async (req: Request, res: Response) => {
   try {

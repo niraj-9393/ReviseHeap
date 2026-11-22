@@ -1,9 +1,9 @@
 import express, { type Request, type Response } from "express";
-import { upload } from "../middleware/upload.js";
+import { upload } from "./upload.middleware.js";
 import { PDFParse } from "pdf-parse";
-import textTOsheet from "../ai-services/makeSheet.js";
-import { authMiddleware } from "../utils/middleware.js";
-import { addMigQuestion } from "./addToMigDb.js";
+import textTOsheet from "../extraction/make-sheet.js";
+import { authMiddleware } from "../../../utils/middleware.js";
+import { addMigQuestion } from "../shared/add-to-migration-db.service.js";
 const router: express.Router = express.Router();
 router.post(
   "/upload",

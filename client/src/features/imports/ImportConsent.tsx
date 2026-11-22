@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Navbar from "../components/landing/Navbar";
+import Navbar from "../../components/landing/Navbar";
 import "./ImportFlow.css";
 
 const ImportConsent = () => {

@@ -1,11 +1,11 @@
 import { Route, Routes } from "react-router-dom"
-import LandingPage from "./pages/Landingpage"
-import Login from "./pages/Login"
-import Signup from "./pages/Register"
-import Dashboard from "./pages/Dashboard"
-import ImportConsent from "./pages/ImportConsent"
-import ImportUpload from "./pages/ImportUpload"
-import MigrateQuestions from "./pages/MigrateQuestions"
+import LandingPage from "./features/landing/Landingpage"
+import Login from "./features/auth/Login"
+import Signup from "./features/auth/Register"
+import Dashboard from "./features/dashboard/Dashboard"
+import ImportConsent from "./features/imports/ImportConsent"
+import ImportUpload from "./features/imports/ImportUpload"
+import MigrateQuestions from "./features/imports/MigrateQuestions"
 
 function App() {
 

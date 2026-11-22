@@ -13,8 +13,8 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Navbar from "../components/landing/Navbar";
-import { backendUrl } from "../lib/constants";
+import Navbar from "../../components/landing/Navbar";
+import { backendUrl } from "../../lib/constants";
 import "./Dashboard.css";
 
 type Revision = {

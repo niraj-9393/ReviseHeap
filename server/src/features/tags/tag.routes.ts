@@ -4,7 +4,7 @@ import {
   createTag,
   editTag,
   deleteTag,
-} from "../controller/tag.controller.js";
+} from "./tag.controller.js";
 
 const router: express.Router = express.Router();
 

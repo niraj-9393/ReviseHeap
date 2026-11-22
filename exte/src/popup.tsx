@@ -21,7 +21,7 @@ import type { FormEvent } from "react"
 import {
   DEFAULT_REVIEW_OPTIONS,
   type ReviewOptions
-} from "~constants/review-options"
+} from "~features/reviews/review-options"
 
 export const getStyle = () => {
   const style = document.createElement("style")

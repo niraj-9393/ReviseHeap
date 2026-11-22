@@ -6,7 +6,7 @@ import {
 } from "langchain";
 
 import dotenv from "dotenv";
-import { sheetStruct, systemPrompt } from "./sheetStuct.js";
+import { sheetStruct, systemPrompt } from "./sheet-struct.js";
 
 dotenv.config();
 

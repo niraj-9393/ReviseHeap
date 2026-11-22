@@ -10,8 +10,8 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import Navbar from "../components/landing/Navbar";
-import { backendUrl } from "../lib/constants";
+import Navbar from "../../components/landing/Navbar";
+import { backendUrl } from "../../lib/constants";
 import "./ImportFlow.css";
 
 type MigrationQuestion = {

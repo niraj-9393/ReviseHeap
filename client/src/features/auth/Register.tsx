@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { BrainCircuit, LoaderCircle, Moon, Sparkles } from "lucide-react";
 import { useState } from "react";
-import { authClient } from "../lib/auth-client";
+import { authClient } from "../../lib/auth-client";
 
 const Signup = () => {
   const [authError, setAuthError] = useState("");
