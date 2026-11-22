@@ -62,17 +62,19 @@ const ImportConsent = () => {
                 <h2>Your new questions go to a review queue</h2>
                 <p>
                   Questions that are already in your library are skipped. New
-                  questions wait in your review queue until you add a review.
+                  questions wait in your queue until you solve and review them
+                  with the browser extension.
                 </p>
               </div>
             </div>
             <div className="workflow-item">
               <span className="workflow-number">02</span>
               <div>
-                <h2>Review before adding questions</h2>
+                <h2>Only the extension adds questions to your library</h2>
                 <p>
-                  Open each question on its platform, then record what you
-                  learned. Saving the review adds it to your question library.
+                  Open a question on its platform, solve it, and submit your
+                  review through the browser extension. The import queue itself
+                  never adds questions to your library.
                 </p>
               </div>
             </div>
@@ -81,9 +83,9 @@ const ImportConsent = () => {
               <div>
                 <h2>Your queue stays up to date</h2>
                 <p>
-                  Once saved, a question leaves the queue. The dashboard shows
-                  your remaining questions and hides the queue link when you’re
-                  all caught up.
+                  After the extension successfully saves your solved question
+                  or review, it leaves the queue. The dashboard hides the queue
+                  link when you’re all caught up.
                 </p>
               </div>
             </div>

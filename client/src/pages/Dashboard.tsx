@@ -6,6 +6,8 @@ import {
   FileUp,
   LoaderCircle,
   Search,
+  Settings,
+  Save,
   Tag,
   X,
 } from "lucide-react";
@@ -31,12 +33,16 @@ type Question = {
   userDifficulty: string | null;
   remark: string | null;
   solvedRemark: string | null;
+  isImportant: boolean;
+  revisionsCompleted: boolean;
   createdAt: string;
   revisions: Revision[];
   tags: { tag: { name: string } }[];
 };
 
 type SortOrder = "newest" | "oldest" | "most-revised" | "least-revised";
+type ReviewOption = { id: string; label: string };
+type ReviewOptions = { solve: ReviewOption[]; revision: ReviewOption[] };
 
 const API_URL = "http://localhost:5000/api/question";
 
@@ -50,6 +56,12 @@ const Dashboard = () => {
   const [search, setSearch] = useState("");
   const [selectedTag, setSelectedTag] = useState("all");
   const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
+  const [reviewOptions, setReviewOptions] = useState<ReviewOptions | null>(null);
+  const [draftReviewOptions, setDraftReviewOptions] =
+    useState<ReviewOptions | null>(null);
+  const [showReviewSettings, setShowReviewSettings] = useState(false);
+  const [isSavingReviewSettings, setIsSavingReviewSettings] = useState(false);
+  const [reviewSettingsError, setReviewSettingsError] = useState("");
 
   useEffect(() => {
     const loadQuestions = async () => {
@@ -103,9 +115,67 @@ const Dashboard = () => {
       }
     };
 
+    const loadReviewOptions = async () => {
+      try {
+        const response = await axios.get(`${API_URL}/review-options`, {
+          withCredentials: true,
+        });
+        setReviewOptions(response.data.data);
+      } catch (error) {
+        setReviewSettingsError(
+          axios.isAxiosError(error)
+            ? (error.response?.data?.message ?? "Could not load extension settings.")
+            : "Could not load extension settings.",
+        );
+      }
+    };
+
     void loadQuestions();
     void loadMigrationCount();
+    void loadReviewOptions();
   }, []);
+
+  const updateReviewLabel = (
+    type: keyof ReviewOptions,
+    optionId: string,
+    label: string,
+  ) => {
+    setDraftReviewOptions((current) =>
+      current
+        ? {
+            ...current,
+            [type]: current[type].map((option) =>
+              option.id === optionId ? { ...option, label } : option,
+            ),
+          }
+        : current,
+    );
+  };
+
+  const saveReviewSettings = async () => {
+    if (!draftReviewOptions) return;
+
+    setIsSavingReviewSettings(true);
+    setReviewSettingsError("");
+    try {
+      const response = await axios.put(
+        `${API_URL}/review-options`,
+        draftReviewOptions,
+        { withCredentials: true },
+      );
+      setReviewOptions(response.data.data);
+      setDraftReviewOptions(null);
+      setShowReviewSettings(false);
+    } catch (error) {
+      setReviewSettingsError(
+        axios.isAxiosError(error)
+          ? (error.response?.data?.message ?? "Could not save extension settings.")
+          : "Could not save extension settings.",
+      );
+    } finally {
+      setIsSavingReviewSettings(false);
+    }
+  };
 
   const availableTags = useMemo(
     () =>
@@ -198,10 +268,30 @@ const Dashboard = () => {
                   onClick={() => navigate("/dashboard/migrations")}
                 >
                   <FileUp size={16} />
-                  Review imported
+                  Solve imported
                   <span>{migrationCount}</span>
                 </button>
               )}
+              <button
+                type="button"
+                className="settings-button"
+                disabled={!reviewOptions}
+                onClick={() => {
+                  if (reviewOptions) {
+                    setDraftReviewOptions({
+                      solve: reviewOptions.solve.map((option) => ({ ...option })),
+                      revision: reviewOptions.revision.map((option) => ({
+                        ...option,
+                      })),
+                    });
+                    setReviewSettingsError("");
+                    setShowReviewSettings((visible) => !visible);
+                  }
+                }}
+              >
+                <Settings size={16} />
+                Extension settings
+              </button>
               <button
                 type="button"
                 className="migration-button"
@@ -212,6 +302,71 @@ const Dashboard = () => {
               </button>
             </div>
           </div>
+
+          {showReviewSettings && draftReviewOptions && (
+            <section className="review-settings-panel" aria-label="Extension review settings">
+              <div className="review-settings-heading">
+                <div>
+                  <h3>Extension review labels</h3>
+                  <p>Edit the text shown in the extension. The 9 choices in each list stay fixed.</p>
+                </div>
+                <button
+                  type="button"
+                  className="settings-button"
+                  disabled={isSavingReviewSettings}
+                  onClick={() => {
+                    setShowReviewSettings(false);
+                    setDraftReviewOptions(null);
+                    setReviewSettingsError("");
+                  }}
+                >
+                  Close
+                </button>
+              </div>
+              <div className="review-settings-grid">
+                {([
+                  ["solve", "How did you solve it?"],
+                  ["revision", "Revision status"],
+                ] as const).map(([type, title]) => (
+                  <div className="review-settings-list" key={type}>
+                    <h4>{title}</h4>
+                    {draftReviewOptions[type].map((option, index) => (
+                      <label className="review-setting-field" key={option.id}>
+                        <span>Option {index + 1}</span>
+                        <input
+                          type="text"
+                          maxLength={80}
+                          required
+                          value={option.label}
+                          onChange={(event) =>
+                            updateReviewLabel(type, option.id, event.target.value)
+                          }
+                        />
+                      </label>
+                    ))}
+                  </div>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="settings-save-button"
+                disabled={
+                  isSavingReviewSettings ||
+                  draftReviewOptions.solve.some((option) => !option.label.trim()) ||
+                  draftReviewOptions.revision.some((option) => !option.label.trim())
+                }
+                onClick={() => void saveReviewSettings()}
+              >
+                <Save size={15} />
+                {isSavingReviewSettings ? "Saving..." : "Save labels"}
+              </button>
+            </section>
+          )}
+          {reviewSettingsError && (
+            <div className="dashboard-message error-message" role="alert">
+              {reviewSettingsError}
+            </div>
+          )}
 
           {migrationLoadError && (
             <div className="dashboard-message error-message" role="alert">
@@ -367,7 +522,13 @@ const Dashboard = () => {
                           </span>
                         </td>
                         <td className="review-cell">
-                          {review || <span className="table-muted">—</span>}
+                          <div>{review || <span className="table-muted">—</span>}</div>
+                          {(question.isImportant || question.revisionsCompleted) && (
+                            <div className="review-status-badges">
+                              {question.isImportant && <span>Very important</span>}
+                              {question.revisionsCompleted && <span>Revisions complete</span>}
+                            </div>
+                          )}
                         </td>
                         <td>
                           {question.tags.length > 0 ? (

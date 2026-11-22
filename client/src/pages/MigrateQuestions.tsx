@@ -66,12 +66,8 @@ const platformName = (question: MigrationQuestion) => {
 
 const MigrateQuestions = () => {
   const [questions, setQuestions] = useState<MigrationQuestion[]>([]);
-  const [reviews, setReviews] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
-  const [saveError, setSaveError] = useState("");
-  const [savedMessage, setSavedMessage] = useState("");
-  const [savingId, setSavingId] = useState("");
   const location = useLocation();
   const importResult = location.state as
     | { importedCount?: number; totalProblems?: number; sourceLabel?: string }
@@ -107,48 +103,6 @@ const MigrateQuestions = () => {
     }
   };
 
-  const saveReviewedQuestion = async (question: MigrationQuestion) => {
-    const review = reviews[question.id]?.trim();
-    if (!review) {
-      setSaveError("Add a short review before saving this question.");
-      return;
-    }
-
-    setSavingId(question.id);
-    setSaveError("");
-    setSavedMessage("");
-    try {
-      const response = await axios.post(
-        `${migrationApi}/${encodeURIComponent(question.id)}/review`,
-        { review },
-        { withCredentials: true },
-      );
-      setQuestions((current) =>
-        current.filter((item) => item.id !== question.id),
-      );
-      setReviews((current) => {
-        const next = { ...current };
-        delete next[question.id];
-        return next;
-      });
-      setSavedMessage(
-        response.data.alreadyExists
-          ? "This question was already in your library, so it was removed from the queue."
-          : "Review saved and question added to your library.",
-      );
-    } catch (error) {
-      setSaveError(
-        axios.isAxiosError(error)
-          ? (error.response?.data?.message ?? "Could not save this question.")
-          : error instanceof Error
-            ? error.message
-            : "Could not save this question.",
-      );
-    } finally {
-      setSavingId("");
-    }
-  };
-
   const remainingCount = questions.length;
 
   return (
@@ -166,15 +120,17 @@ const MigrateQuestions = () => {
               <FileUp size={23} />
             </div>
             <div className="import-eyebrow">YOUR REVIEW QUEUE</div>
-            <h1>Imported questions</h1>
+            <h1>Questions to solve</h1>
             <p>
-              Open each problem, add what you learned, and save it to your
-              question library.
+              Solve a question and submit your review through the browser
+              extension. It will then move into your question library.
             </p>
             {!isLoading && !loadError && (
               <div className="migration-remaining-count" role="status">
                 <span>{remainingCount}</span>
-                {remainingCount === 1 ? "question remaining" : "questions remaining"}
+                {remainingCount === 1
+                  ? "question to solve"
+                  : "questions to solve"}
               </div>
             )}
           </div>
@@ -183,7 +139,7 @@ const MigrateQuestions = () => {
             <div className="migration-import-summary" role="status">
               <CheckCircle2 size={17} />
               <span>
-                Added {importResult.importedCount} new{" "}
+                Queued {importResult.importedCount} new{" "}
                 {importResult.importedCount === 1 ? "question" : "questions"}
                 {importResult.totalProblems !== undefined
                   ? ` from ${importResult.totalProblems} extracted`
@@ -193,15 +149,9 @@ const MigrateQuestions = () => {
             </div>
           )}
 
-          {savedMessage && (
-            <div className="migration-success-message" role="status">
-              <CheckCircle2 size={16} />
-              {savedMessage}
-            </div>
-          )}
-          {(loadError || saveError) && (
+          {loadError && (
             <div className="upload-error" role="alert">
-              {loadError || saveError}
+              {loadError}
             </div>
           )}
 
@@ -228,8 +178,8 @@ const MigrateQuestions = () => {
               </div>
               <h2>You’re all caught up</h2>
               <p>
-                There are no imported questions waiting for review. New imports
-                will appear here.
+                There are no imported questions waiting to be solved. New
+                imports will appear here.
               </p>
               <Link className="import-primary-button" to="/dashboard">
                 Go to your library
@@ -243,7 +193,7 @@ const MigrateQuestions = () => {
                 return (
                   <article className="migration-question-card" key={question.id}>
                     <div className="migration-question-heading">
-                      <div>
+                      <div className="migration-question-title">
                         <div className="migration-question-meta">
                           <span className="migration-platform-label">{platform}</span>
                           {question.difficulty && (
@@ -253,8 +203,12 @@ const MigrateQuestions = () => {
                               {question.difficulty}
                             </span>
                           )}
+                          <span className="migration-status-label">
+                            Waiting to be solved
+                          </span>
                         </div>
                         <h2>{question.name || "Imported question"}</h2>
+                        <p className="migration-question-url">{question.url}</p>
                       </div>
                       <a
                         className="migration-open-link"
@@ -271,49 +225,17 @@ const MigrateQuestions = () => {
                       <p className="migration-source-note">{question.remark}</p>
                     )}
 
-                    <label className="migration-review-label" htmlFor={`review-${question.id}`}>
-                      Your review
-                      <textarea
-                        id={`review-${question.id}`}
-                        value={reviews[question.id] ?? ""}
-                        onChange={(event) =>
-                          setReviews((current) => ({
-                            ...current,
-                            [question.id]: event.target.value,
-                          }))
-                        }
-                        placeholder="What was your approach? What would you remember next time?"
-                        rows={3}
-                        disabled={savingId === question.id}
-                      />
-                    </label>
-
-                    <div className="migration-question-footer">
-                      <span>
-                        Saving adds this question to your library and removes it
-                        from this queue.
+                    <div className="migration-next-step">
+                      <span className="migration-next-step-icon">
+                        <CheckCircle2 size={16} />
                       </span>
-                      <button
-                        className="import-primary-button"
-                        type="button"
-                        disabled={
-                          savingId === question.id ||
-                          !(reviews[question.id] ?? "").trim()
-                        }
-                        onClick={() => void saveReviewedQuestion(question)}
-                      >
-                        {savingId === question.id ? (
-                          <>
-                            <LoaderCircle className="upload-loading-icon" size={15} />
-                            Saving…
-                          </>
-                        ) : (
-                          <>
-                            Save review
-                            <ArrowRight size={15} />
-                          </>
-                        )}
-                      </button>
+                      <div>
+                        <strong>Next: solve it and review with the extension</strong>
+                        <p>
+                          After the extension submits your review, this question
+                          is added to your library and removed from this queue.
+                        </p>
+                      </div>
                     </div>
                   </article>
                 );

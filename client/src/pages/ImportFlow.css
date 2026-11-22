@@ -904,8 +904,7 @@
   font-weight: 700;
 }
 
-.migration-import-summary,
-.migration-success-message {
+.migration-import-summary {
   display: flex;
   align-items: flex-start;
   gap: 9px;
@@ -919,8 +918,7 @@
   line-height: 1.5;
 }
 
-.migration-import-summary svg,
-.migration-success-message svg {
+.migration-import-summary svg {
   flex: 0 0 auto;
   color: #4ade80;
 }
@@ -931,10 +929,20 @@
 }
 
 .migration-question-card {
+  position: relative;
+  overflow: hidden;
   padding: 19px;
-  border: 1px solid rgb(255 255 255 / 8%);
+  border: 1px solid rgb(103 232 249 / 13%);
   border-radius: 13px;
-  background: rgb(5 8 13 / 34%);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgb(34 211 238 / 5%), transparent 50%),
+    linear-gradient(145deg, rgb(15 21 29 / 92%), rgb(7 10 15 / 92%));
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.migration-question-card:hover {
+  border-color: rgb(103 232 249 / 25%);
+  transform: translateY(-1px);
 }
 
 .migration-question-heading {
@@ -947,11 +955,15 @@
 .migration-question-meta {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 7px;
 }
 
 .migration-platform-label,
-.migration-difficulty-label {
+.migration-difficulty-label,
+.migration-status-label {
+  display: inline-flex;
+  align-items: center;
   padding: 4px 7px;
   border: 1px solid rgb(34 211 238 / 12%);
   border-radius: 5px;
@@ -979,12 +991,37 @@
   color: #fda4af;
 }
 
+.migration-status-label {
+  gap: 5px;
+  border-color: rgb(251 191 36 / 16%);
+  background: rgb(251 191 36 / 5%);
+  color: #e6c77e;
+}
+
+.migration-status-label::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fbbf24;
+  content: "";
+}
+
 .migration-question-heading h2 {
   margin: 9px 0 0;
   color: #e8eef5;
   font-size: 16px;
   font-weight: 650;
   line-height: 1.4;
+}
+
+.migration-question-url {
+  max-width: 100%;
+  overflow: hidden;
+  margin: 5px 0 0;
+  color: #687889;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .migration-open-link {
@@ -1009,64 +1046,51 @@
 }
 
 .migration-source-note {
-  margin: 12px 0 0;
-  color: #8793a1;
+  margin: 15px 0 0;
+  padding: 10px 12px;
+  border-left: 2px solid rgb(34 211 238 / 35%);
+  border-radius: 0 7px 7px 0;
+  background: rgb(255 255 255 / 2%);
+  color: #9aa8b6;
   font-size: 11px;
   line-height: 1.6;
 }
 
-.migration-review-label {
-  display: grid;
-  gap: 7px;
-  margin-top: 17px;
-  color: #aab5c1;
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.migration-review-label textarea {
-  width: 100%;
-  min-height: 76px;
-  padding: 10px 11px;
-  border: 1px solid rgb(255 255 255 / 10%);
-  border-radius: 8px;
-  outline: 0;
-  background: #090d13;
-  color: #e8eef5;
-  font: inherit;
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 1.6;
-  resize: vertical;
-}
-
-.migration-review-label textarea::placeholder {
-  color: #65717e;
-}
-
-.migration-review-label textarea:focus {
-  border-color: rgb(34 211 238 / 50%);
-  box-shadow: 0 0 0 3px rgb(34 211 238 / 7%);
-}
-
-.migration-question-footer {
+.migration-next-step {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 13px;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid rgb(34 211 238 / 12%);
+  border-radius: 9px;
+  background: rgb(34 211 238 / 4%);
 }
 
-.migration-question-footer > span {
-  color: #71808e;
-  font-size: 9px;
-  line-height: 1.5;
-}
-
-.migration-question-footer .import-primary-button {
-  min-height: 37px;
+.migration-next-step-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
   flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  background: rgb(34 211 238 / 10%);
+  color: #67e8f9;
+}
+
+.migration-next-step strong {
+  display: block;
+  margin: 1px 0 4px;
+  color: #c9d6e2;
   font-size: 10px;
+  font-weight: 650;
+}
+
+.migration-next-step p {
+  margin: 0;
+  color: #7d8b99;
+  font-size: 10px;
+  line-height: 1.55;
 }
 
 .migration-empty-state {
@@ -1129,8 +1153,7 @@
     padding: 25px 18px;
   }
 
-  .migration-question-heading,
-  .migration-question-footer {
+  .migration-question-heading {
     align-items: stretch;
     flex-direction: column;
   }
@@ -1139,7 +1162,4 @@
     align-self: flex-start;
   }
 
-  .migration-question-footer .import-primary-button {
-    width: 100%;
-  }
 }

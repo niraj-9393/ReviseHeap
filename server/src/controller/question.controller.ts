@@ -73,6 +73,10 @@ export const createQuestion = async (req: Request, res: Response) => {
         },
       });
 
+      await tx.migrateQuestions.deleteMany({
+        where: { userId, url },
+      });
+
       const tags = await Promise.all(
         uniqueTagNames.map((tagName) =>
           tx.tag.upsert({
@@ -180,12 +184,20 @@ export const updateRevision = async (req: Request, res: Response) => {
       ? latestRevision.revisionCount + 1
       : 1;
 
-    const revision = await prisma.revision.create({
-      data: {
-        questionId: existingQuestion.id,
-        revisionCount: nextRevisionCount,
-        revisionRemark: revisionRemark ?? null,
-      },
+    const revision = await prisma.$transaction(async (tx) => {
+      const newRevision = await tx.revision.create({
+        data: {
+          questionId: existingQuestion.id,
+          revisionCount: nextRevisionCount,
+          revisionRemark: revisionRemark ?? null,
+        },
+      });
+
+      await tx.migrateQuestions.deleteMany({
+        where: { userId, url: existingQuestion.url },
+      });
+
+      return newRevision;
     });
 
     return res.status(201).json({
@@ -460,6 +472,8 @@ export const qestionSolved = async (req: Request, res: Response) => {
       success: true,
       solved: true,
       questionId: solved.id,
+      isImportant: solved.isImportant,
+      revisionsCompleted: solved.revisionsCompleted,
       message: "question already sovled ",
     });
   } catch (error) {

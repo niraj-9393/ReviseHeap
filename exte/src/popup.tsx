@@ -5,17 +5,23 @@ import "~style.css"
 import axios from "axios"
 import {
   Bookmark,
+  CheckCircle2,
   Hash,
   HelpCircle,
   Layers,
   Link2,
   Loader2,
   Sparkles,
+  Star,
   Tag,
   Wand2
 } from "lucide-react"
 import { useEffect, useState } from "react"
 import type { FormEvent } from "react"
+import {
+  DEFAULT_REVIEW_OPTIONS,
+  type ReviewOptions
+} from "~constants/review-options"
 
 export const getStyle = () => {
   const style = document.createElement("style")
@@ -40,6 +46,13 @@ function IndexPopup() {
 
   // Revision mode
   const [revisionStatus, setRevisionStatus] = useState("")
+  const [reviewOptions, setReviewOptions] = useState<ReviewOptions>(
+    DEFAULT_REVIEW_OPTIONS
+  )
+  const [reviewOptionsError, setReviewOptionsError] = useState("")
+  const [isImportant, setIsImportant] = useState(false)
+  const [revisionsCompleted, setRevisionsCompleted] = useState(false)
+  const [isSavingRevisionFlag, setIsSavingRevisionFlag] = useState(false)
 
   // --------------------------------------------------
   // LOADING / STATUS
@@ -56,6 +69,23 @@ function IndexPopup() {
   // Whether question already exists
   const [isAlreadySolved, setIsAlreadySolved] = useState(false)
   const [questionId, setQuestionId] = useState<string | null>(null)
+
+  useEffect(() => {
+    axios
+      .get("http://localhost:5000/api/question/review-options", {
+        withCredentials: true
+      })
+      .then((response) => {
+        setReviewOptions(response.data.data)
+        setReviewOptionsError("")
+      })
+      .catch((error) => {
+        console.error("Could not load review options:", error)
+        setReviewOptionsError(
+          "Could not load your saved review labels. The default labels are shown."
+        )
+      })
+  }, [])
 
   // --------------------------------------------------
   // RELOAD
@@ -137,6 +167,8 @@ function IndexPopup() {
         const solved = response.data.solved === true
         setIsAlreadySolved(solved)
         setQuestionId(solved ? response.data.questionId ?? null : null)
+        setIsImportant(response.data.isImportant === true)
+        setRevisionsCompleted(response.data.revisionsCompleted === true)
 
         if (response.data.solved === true) {
           console.log("Problem already solved -> Revision Mode")
@@ -155,6 +187,33 @@ function IndexPopup() {
 
     checkIfSolved()
   }, [problemName, problemUrl])
+
+  const updateRevisionFlag = async (
+    flag: "isImportant" | "revisionsCompleted",
+    value: boolean
+  ) => {
+    if (!questionId || isSavingRevisionFlag) return
+
+    setIsSavingRevisionFlag(true)
+    try {
+      await axios.patch(
+        "http://localhost:5000/api/question/revision-flags",
+        { questionId, [flag]: value },
+        { withCredentials: true }
+      )
+      if (flag === "isImportant") setIsImportant(value)
+      else setRevisionsCompleted(value)
+    } catch (error) {
+      console.error("Failed to update revision status:", error)
+      alert(
+        axios.isAxiosError(error)
+          ? error.response?.data?.message || "Failed to update revision status"
+          : "Failed to update revision status"
+      )
+    } finally {
+      setIsSavingRevisionFlag(false)
+    }
+  }
 
   // --------------------------------------------------
   // ADD TAG
@@ -223,6 +282,10 @@ function IndexPopup() {
           name: problemName,
           url: problemUrl,
           revisionRemark: revisionStatus
+            ? reviewOptions.revision.find(
+                (option) => option.id === revisionStatus
+              )?.label ?? revisionStatus
+            : null
         }
 
         console.log("Revision data:", data)
@@ -268,7 +331,9 @@ function IndexPopup() {
         difficulty,
         userDifficulty: yourDifficulty,
         remark,
-        solvedRemark: solveRemark,
+        solvedRemark:
+          reviewOptions.solve.find((option) => option.id === solveRemark)
+            ?.label ?? solveRemark,
         tags
       }
 
@@ -353,6 +418,13 @@ function IndexPopup() {
           {isAlreadySolved ? "REVISIT PROBLEM" : "REVISION SHEET"}
         </span>
       </div>
+      {reviewOptionsError && (
+        <p
+          role="alert"
+          className="plasmo-mt-2 plasmo-text-[10px] plasmo-text-amber-300">
+          {reviewOptionsError}
+        </p>
+      )}
 
       {/* -------------------------------------------------- */}
       {/* PROBLEM DETAILS */}
@@ -483,34 +555,11 @@ function IndexPopup() {
                 <option value="" disabled>
                   Select closest option
                 </option>
-
-                <option value="instantly_solved">Instantly solved</option>
-
-                <option value="solved_comfortably">Solved comfortably</option>
-
-                <option value="solved_but_struggled">
-                  Solved but struggled
-                </option>
-
-                <option value="brute_force_optimization_help">
-                  Brute force solved, optimization needed help
-                </option>
-
-                <option value="brute_force_couldnt_optimize">
-                  Brute force solved, couldn't optimize
-                </option>
-
-                <option value="solved_with_hint">Solved with a hint</option>
-
-                <option value="solved_with_ai">
-                  Solved with AI assistance
-                </option>
-
-                <option value="solved_with_tutorial">
-                  Solved with tutorial/explanation
-                </option>
-
-                <option value="couldnt_solve">Couldn't solve</option>
+                {reviewOptions.solve.map((option) => (
+                  <option value={option.id} key={option.id}>
+                    {option.label}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
@@ -622,33 +671,47 @@ function IndexPopup() {
                 <option value="" disabled>
                   Select what happened
                 </option>
-
-                <option value="solved_instantly">Solved instantly</option>
-
-                <option value="solved_comfortably">Solved comfortably</option>
-
-                <option value="solved_with_struggle">
-                  Solved with some struggle
-                </option>
-
-                <option value="needed_hint">Needed a hint</option>
-
-                <option value="needed_review">
-                  Needed to review the approach
-                </option>
-
-                <option value="needed_tutorial">
-                  Needed a tutorial/explanation
-                </option>
-
-                <option value="needed_ai">Needed AI assistance</option>
-
-                <option value="couldnt_solve">Couldn't solve</option>
-
-                <option value="forgot_approach">
-                  Forgot the approach completely
-                </option>
+                {reviewOptions.revision.map((option) => (
+                  <option value={option.id} key={option.id}>
+                    {option.label}
+                  </option>
+                ))}
               </select>
+
+              <div className="plasmo-grid plasmo-grid-cols-2 plasmo-gap-2 plasmo-mt-2">
+                <button
+                  type="button"
+                  disabled={isSavingRevisionFlag || isLoading}
+                  onClick={() =>
+                    updateRevisionFlag("isImportant", !isImportant)
+                  }
+                  aria-pressed={isImportant}
+                  className={`plasmo-flex plasmo-items-center plasmo-justify-center plasmo-gap-1.5 plasmo-rounded-lg plasmo-border plasmo-px-2 plasmo-py-2 plasmo-text-[10px] disabled:plasmo-opacity-50 ${
+                    isImportant
+                      ? "plasmo-border-amber-400/50 plasmo-bg-amber-400/10 plasmo-text-amber-200"
+                      : "plasmo-border-white/10 plasmo-bg-white/[0.02] plasmo-text-neutral-300"
+                  }`}>
+                  <Star className="plasmo-h-3.5 plasmo-w-3.5" />
+                  {isImportant ? "Marked very important" : "Very important"}
+                </button>
+                <button
+                  type="button"
+                  disabled={isSavingRevisionFlag || isLoading}
+                  onClick={() =>
+                    updateRevisionFlag("revisionsCompleted", !revisionsCompleted)
+                  }
+                  aria-pressed={revisionsCompleted}
+                  className={`plasmo-flex plasmo-items-center plasmo-justify-center plasmo-gap-1.5 plasmo-rounded-lg plasmo-border plasmo-px-2 plasmo-py-2 plasmo-text-[10px] disabled:plasmo-opacity-50 ${
+                    revisionsCompleted
+                      ? "plasmo-border-emerald-400/50 plasmo-bg-emerald-400/10 plasmo-text-emerald-200"
+                      : "plasmo-border-white/10 plasmo-bg-white/[0.02] plasmo-text-neutral-300"
+                  }`}>
+                  <CheckCircle2 className="plasmo-h-3.5 plasmo-w-3.5" />
+                  {revisionsCompleted
+                    ? "Revisions complete"
+                    : "No more revisions needed"}
+                </button>
+              </div>
             </div>
           </div>
         </div>

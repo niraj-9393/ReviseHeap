@@ -17,11 +17,13 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  sessions         Session[]
-  accounts         Account[]
-  questions        Question[]
-  tags             Tag[]
-  migrateQuestions MigrateQuestions[]
+  sessions              Session[]
+  accounts              Account[]
+  questions             Question[]
+  tags                  Tag[]
+  migrateQuestions      MigrateQuestions[]
+  solveReviewOptions    Json?
+  revisionReviewOptions Json?
 
   @@unique([email])
   @@map("user")
@@ -80,14 +82,16 @@ model Verification {
 model Question {
   id String @id @default(uuid())
 
-  name           String
-  url            String
-  platform       String
-  difficulty     String?
-  userDifficulty String?
-  remark         String?
-  solvedRemark   String?
-  userId         String
+  name               String
+  url                String
+  platform           String
+  difficulty         String?
+  userDifficulty     String?
+  remark             String?
+  solvedRemark       String?
+  isImportant        Boolean @default(false)
+  revisionsCompleted Boolean @default(false)
+  userId             String
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
