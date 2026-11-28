@@ -180,8 +180,15 @@ export const createTag = async (req: Request, res: Response) => {
       });
     }
 
-    const tag = await prisma.tag.create({
-      data: {
+    const tag = await prisma.tag.upsert({
+      where: {
+        userId_name: {
+          userId,
+          name: tagName.trim(),
+        },
+      },
+      update: {},
+      create: {
         name: tagName.trim(),
         userId,
       },

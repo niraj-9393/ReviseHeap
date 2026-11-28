@@ -5,12 +5,13 @@ import {
   editTag,
   deleteTag,
 } from "./tag.controller.js";
+import { authMiddleware } from "../../utils/middleware.js";
 
 const router: express.Router = express.Router();
 
-router.get("/", getAllTags);
-router.post("/", createTag);
-router.post("/:id", editTag);
-router.get("/:id", deleteTag);
+router.get("/", authMiddleware, getAllTags);
+router.post("/", authMiddleware, createTag);
+router.post("/:id", authMiddleware, editTag);
+router.get("/:id", authMiddleware, deleteTag);
 
 export default router;

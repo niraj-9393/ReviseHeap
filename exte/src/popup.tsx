@@ -39,6 +39,13 @@ function IndexPopup() {
   const [platform, setPlatform] = useState("")
   const [difficulty, setDifficulty] = useState("")
 
+
+  const [tagName, setTagName] = useState("")
+  const [tagStart, setTagStart] = useState(false)
+  const [allTags, setAllTags] = useState<string[]>([])
+  const [isFetchingTags, setIsFetchingTags] = useState(false)
+
+
   const [yourDifficulty, setYourDifficulty] = useState("")
   const [solveRemark, setSolveRemark] = useState("")
   const [remark, setRemark] = useState("")
@@ -218,25 +225,98 @@ function IndexPopup() {
   // --------------------------------------------------
   // ADD TAG
   // --------------------------------------------------
+  const openTagInput = async () => {
+    setTagStart(true)
+    setIsFetchingTags(true)
 
-  const handleAddTag = () => {
-    const tag = window.prompt("Enter tag")
+    try {
+      const response = await axios.get("http://localhost:5000/api/tags", {
+        withCredentials: true
+      })
+      const fetchedTags = Array.isArray(response.data.data)
+        ? response.data.data
+            .map((tag: { name?: string }) => tag.name?.trim())
+            .filter((name: string | undefined): name is string => Boolean(name))
+        : []
+      setAllTags(fetchedTags)
+    } catch (error) {
+      console.error("Could not load tags:", error)
+    } finally {
+      setIsFetchingTags(false)
+    }
+  }
 
-    if (!tag) return
-
-    const trimmedTag = tag.trim()
-
+  const addSelectedTag = (tagName: string) => {
+    const trimmedTag = tagName.trim()
     if (!trimmedTag) return
 
-    // Case-insensitive duplicate check
-    const alreadyExists = tags.some(
-      (existingTag) => existingTag.toLowerCase() === trimmedTag.toLowerCase()
-    )
-
-    if (alreadyExists) return
-
-    setTags((prev) => [...prev, trimmedTag])
+    setTags((currentTags) => {
+      if (
+        currentTags.some(
+          (tag) => tag.toLowerCase() === trimmedTag.toLowerCase()
+        )
+      ) {
+        return currentTags
+      }
+      return [...currentTags, trimmedTag]
+    })
   }
+
+  const saveCustomTag = async () => {
+    const trimmedTag = tagName.trim()
+    if (!trimmedTag) return
+
+    const existingTag = allTags.find(
+      (tag) => tag.toLowerCase() === trimmedTag.toLowerCase()
+    )
+    if (existingTag) {
+      addSelectedTag(existingTag)
+      setTagName("")
+      return
+    }
+
+    try {
+      const response = await axios.post(
+        "http://localhost:5000/api/tags",
+        { tagName: trimmedTag },
+        { withCredentials: true }
+      )
+      const createdTag = response.data.data?.name?.trim() || trimmedTag
+      addSelectedTag(createdTag)
+      setAllTags((currentTags) => {
+        if (
+          currentTags.some(
+            (tag) => tag.toLowerCase() === createdTag.toLowerCase()
+          )
+        ) {
+          return currentTags
+        }
+        return [...currentTags, createdTag].sort((a, b) =>
+          a.localeCompare(b)
+        )
+      })
+      setTagName("")
+    } catch (error) {
+      console.error("Could not create tag:", error)
+      if (axios.isAxiosError(error)) {
+        alert(error.response?.data?.message || "Could not create tag")
+      } else {
+        alert("Could not create tag")
+      }
+    }
+  }
+
+  const filteredTags = allTags
+    .filter((tag) =>
+      tag.toLowerCase().includes(tagName.trim().toLowerCase())
+    )
+    .filter(
+      (tag) =>
+        !tags.some(
+          (selectedTag) => selectedTag.toLowerCase() === tag.toLowerCase()
+        )
+    )
+    .slice(0, 6)
 
   // --------------------------------------------------
   // SUBMIT
@@ -600,19 +680,96 @@ function IndexPopup() {
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="plasmo-text-[11px] plasmo-border plasmo-border-white/15 plasmo-rounded-full plasmo-px-2 plasmo-py-0.5 plasmo-text-neutral-300">
+                className="plasmo-flex plasmo-items-center plasmo-gap-1 plasmo-text-[11px] plasmo-border plasmo-border-pink-400/20 plasmo-rounded-full plasmo-px-2 plasmo-py-0.5 plasmo-text-neutral-300">
                 {tag}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setTags((currentTags) =>
+                      currentTags.filter(
+                        (currentTag) =>
+                          currentTag.toLowerCase() !== tag.toLowerCase()
+                      )
+                    )
+                  }
+                  className="plasmo-text-neutral-500 hover:plasmo-text-white"
+                  aria-label={`Remove ${tag}`}>
+                  x
+                </button>
               </span>
             ))}
 
-            <button
-              type="button"
-              onClick={handleAddTag}
-              disabled={isLoading}
-              className="plasmo-flex plasmo-items-center plasmo-gap-1 plasmo-text-[12px] plasmo-text-neutral-400 hover:plasmo-text-neutral-200 disabled:plasmo-opacity-50">
-              <span className="plasmo-text-sm plasmo-leading-none">+</span>
-              Add tag
-            </button>
+            {!tagStart ? (
+              <button
+                type="button"
+                onClick={openTagInput}
+                disabled={isLoading}
+                className="plasmo-flex plasmo-items-center plasmo-gap-1 plasmo-text-[12px] plasmo-text-neutral-400 hover:plasmo-text-neutral-200 disabled:plasmo-opacity-50">
+                <span className="plasmo-text-sm plasmo-leading-none">+</span>
+                Add tag
+              </button>
+            ) : (
+              <div className="plasmo-relative plasmo-w-full">
+                <div className="plasmo-flex plasmo-items-center plasmo-gap-1.5">
+                  <input
+                    type="text"
+                    value={tagName}
+                    onChange={(event) => setTagName(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter") {
+                        event.preventDefault()
+                        saveCustomTag()
+                      }
+                      if (event.key === "Escape") {
+                        setTagName("")
+                        setTagStart(false)
+                      }
+                    }}
+                    placeholder={
+                      isFetchingTags ? "Loading tags..." : "Search or create tag"
+                    }
+                    autoFocus
+                    disabled={isLoading}
+                    className="plasmo-min-w-0 plasmo-flex-1 plasmo-h-7 plasmo-rounded-lg plasmo-border plasmo-border-white/10 plasmo-bg-[#12161f] plasmo-px-2 plasmo-text-[11px] plasmo-text-white placeholder:plasmo-text-neutral-500 focus:plasmo-outline-none focus:plasmo-border-pink-400/40"
+                  />
+                  <button
+                    type="button"
+                    onClick={saveCustomTag}
+                    disabled={isLoading || !tagName.trim()}
+                    className="plasmo-h-7 plasmo-rounded-lg plasmo-border plasmo-border-pink-400/30 plasmo-px-2 plasmo-text-[10px] plasmo-text-pink-300 hover:plasmo-bg-pink-400/10 disabled:plasmo-opacity-40">
+                    Add
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTagName("")
+                      setTagStart(false)
+                    }}
+                    className="plasmo-h-7 plasmo-w-7 plasmo-rounded-lg plasmo-text-neutral-400 hover:plasmo-text-white"
+                    aria-label="Close tag input">
+                    x
+                  </button>
+                </div>
+
+                {tagName.trim() && filteredTags.length > 0 && (
+                  <div className="plasmo-mt-1.5 plasmo-flex plasmo-flex-wrap plasmo-gap-1">
+                    {filteredTags.map((tag) => (
+                      <button
+                        type="button"
+                        key={tag}
+                        onClick={() => {
+                          addSelectedTag(tag)
+                          setTagName("")
+                        }}
+                        className="plasmo-rounded-full plasmo-border plasmo-border-white/10 plasmo-bg-white/[0.03] plasmo-px-2 plasmo-py-1 plasmo-text-[10.5px] plasmo-text-neutral-300 hover:plasmo-border-pink-400/30 hover:plasmo-text-pink-200">
+                        {tag}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+            
           </div>
         </>
       )}
