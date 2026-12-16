@@ -28,10 +28,16 @@ export type AggregateRevision = {
 
 export type RevisionAvgAggregateOutputType = {
   revisionCount: number | null
+  reviewScore: number | null
+  reviewManagementPoint: number | null
+  resultingPriorityScore: number | null
 }
 
 export type RevisionSumAggregateOutputType = {
   revisionCount: number | null
+  reviewScore: number | null
+  reviewManagementPoint: number | null
+  resultingPriorityScore: number | null
 }
 
 export type RevisionMinAggregateOutputType = {
@@ -39,6 +45,10 @@ export type RevisionMinAggregateOutputType = {
   questionId: string | null
   revisionCount: number | null
   revisionRemark: string | null
+  reviewType: string | null
+  reviewScore: number | null
+  reviewManagementPoint: number | null
+  resultingPriorityScore: number | null
   revisitedAt: Date | null
 }
 
@@ -47,6 +57,10 @@ export type RevisionMaxAggregateOutputType = {
   questionId: string | null
   revisionCount: number | null
   revisionRemark: string | null
+  reviewType: string | null
+  reviewScore: number | null
+  reviewManagementPoint: number | null
+  resultingPriorityScore: number | null
   revisitedAt: Date | null
 }
 
@@ -55,6 +69,10 @@ export type RevisionCountAggregateOutputType = {
   questionId: number
   revisionCount: number
   revisionRemark: number
+  reviewType: number
+  reviewScore: number
+  reviewManagementPoint: number
+  resultingPriorityScore: number
   revisitedAt: number
   _all: number
 }
@@ -62,10 +80,16 @@ export type RevisionCountAggregateOutputType = {
 
 export type RevisionAvgAggregateInputType = {
   revisionCount?: true
+  reviewScore?: true
+  reviewManagementPoint?: true
+  resultingPriorityScore?: true
 }
 
 export type RevisionSumAggregateInputType = {
   revisionCount?: true
+  reviewScore?: true
+  reviewManagementPoint?: true
+  resultingPriorityScore?: true
 }
 
 export type RevisionMinAggregateInputType = {
@@ -73,6 +97,10 @@ export type RevisionMinAggregateInputType = {
   questionId?: true
   revisionCount?: true
   revisionRemark?: true
+  reviewType?: true
+  reviewScore?: true
+  reviewManagementPoint?: true
+  resultingPriorityScore?: true
   revisitedAt?: true
 }
 
@@ -81,6 +109,10 @@ export type RevisionMaxAggregateInputType = {
   questionId?: true
   revisionCount?: true
   revisionRemark?: true
+  reviewType?: true
+  reviewScore?: true
+  reviewManagementPoint?: true
+  resultingPriorityScore?: true
   revisitedAt?: true
 }
 
@@ -89,6 +121,10 @@ export type RevisionCountAggregateInputType = {
   questionId?: true
   revisionCount?: true
   revisionRemark?: true
+  reviewType?: true
+  reviewScore?: true
+  reviewManagementPoint?: true
+  resultingPriorityScore?: true
   revisitedAt?: true
   _all?: true
 }
@@ -184,6 +220,10 @@ export type RevisionGroupByOutputType = {
   questionId: string
   revisionCount: number
   revisionRemark: string | null
+  reviewType: string | null
+  reviewScore: number | null
+  reviewManagementPoint: number | null
+  resultingPriorityScore: number | null
   revisitedAt: Date
   _count: RevisionCountAggregateOutputType | null
   _avg: RevisionAvgAggregateOutputType | null
@@ -215,6 +255,10 @@ export type RevisionWhereInput = {
   questionId?: Prisma.StringFilter<"Revision"> | string
   revisionCount?: Prisma.IntFilter<"Revision"> | number
   revisionRemark?: Prisma.StringNullableFilter<"Revision"> | string | null
+  reviewType?: Prisma.StringNullableFilter<"Revision"> | string | null
+  reviewScore?: Prisma.IntNullableFilter<"Revision"> | number | null
+  reviewManagementPoint?: Prisma.IntNullableFilter<"Revision"> | number | null
+  resultingPriorityScore?: Prisma.IntNullableFilter<"Revision"> | number | null
   revisitedAt?: Prisma.DateTimeFilter<"Revision"> | Date | string
   question?: Prisma.XOR<Prisma.QuestionScalarRelationFilter, Prisma.QuestionWhereInput>
 }
@@ -224,6 +268,10 @@ export type RevisionOrderByWithRelationInput = {
   questionId?: Prisma.SortOrder
   revisionCount?: Prisma.SortOrder
   revisionRemark?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewType?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewScore?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewManagementPoint?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultingPriorityScore?: Prisma.SortOrderInput | Prisma.SortOrder
   revisitedAt?: Prisma.SortOrder
   question?: Prisma.QuestionOrderByWithRelationInput
 }
@@ -237,6 +285,10 @@ export type RevisionWhereUniqueInput = Prisma.AtLeast<{
   questionId?: Prisma.StringFilter<"Revision"> | string
   revisionCount?: Prisma.IntFilter<"Revision"> | number
   revisionRemark?: Prisma.StringNullableFilter<"Revision"> | string | null
+  reviewType?: Prisma.StringNullableFilter<"Revision"> | string | null
+  reviewScore?: Prisma.IntNullableFilter<"Revision"> | number | null
+  reviewManagementPoint?: Prisma.IntNullableFilter<"Revision"> | number | null
+  resultingPriorityScore?: Prisma.IntNullableFilter<"Revision"> | number | null
   revisitedAt?: Prisma.DateTimeFilter<"Revision"> | Date | string
   question?: Prisma.XOR<Prisma.QuestionScalarRelationFilter, Prisma.QuestionWhereInput>
 }, "id" | "questionId_revisionCount">
@@ -246,6 +298,10 @@ export type RevisionOrderByWithAggregationInput = {
   questionId?: Prisma.SortOrder
   revisionCount?: Prisma.SortOrder
   revisionRemark?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewType?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewScore?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewManagementPoint?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultingPriorityScore?: Prisma.SortOrderInput | Prisma.SortOrder
   revisitedAt?: Prisma.SortOrder
   _count?: Prisma.RevisionCountOrderByAggregateInput
   _avg?: Prisma.RevisionAvgOrderByAggregateInput
@@ -262,6 +318,10 @@ export type RevisionScalarWhereWithAggregatesInput = {
   questionId?: Prisma.StringWithAggregatesFilter<"Revision"> | string
   revisionCount?: Prisma.IntWithAggregatesFilter<"Revision"> | number
   revisionRemark?: Prisma.StringNullableWithAggregatesFilter<"Revision"> | string | null
+  reviewType?: Prisma.StringNullableWithAggregatesFilter<"Revision"> | string | null
+  reviewScore?: Prisma.IntNullableWithAggregatesFilter<"Revision"> | number | null
+  reviewManagementPoint?: Prisma.IntNullableWithAggregatesFilter<"Revision"> | number | null
+  resultingPriorityScore?: Prisma.IntNullableWithAggregatesFilter<"Revision"> | number | null
   revisitedAt?: Prisma.DateTimeWithAggregatesFilter<"Revision"> | Date | string
 }
 
@@ -269,6 +329,10 @@ export type RevisionCreateInput = {
   id?: string
   revisionCount: number
   revisionRemark?: string | null
+  reviewType?: string | null
+  reviewScore?: number | null
+  reviewManagementPoint?: number | null
+  resultingPriorityScore?: number | null
   revisitedAt?: Date | string
   question: Prisma.QuestionCreateNestedOneWithoutRevisionsInput
 }
@@ -278,6 +342,10 @@ export type RevisionUncheckedCreateInput = {
   questionId: string
   revisionCount: number
   revisionRemark?: string | null
+  reviewType?: string | null
+  reviewScore?: number | null
+  reviewManagementPoint?: number | null
+  resultingPriorityScore?: number | null
   revisitedAt?: Date | string
 }
 
@@ -285,6 +353,10 @@ export type RevisionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
   revisionRemark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewManagementPoint?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultingPriorityScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisitedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   question?: Prisma.QuestionUpdateOneRequiredWithoutRevisionsNestedInput
 }
@@ -294,6 +366,10 @@ export type RevisionUncheckedUpdateInput = {
   questionId?: Prisma.StringFieldUpdateOperationsInput | string
   revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
   revisionRemark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewManagementPoint?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultingPriorityScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisitedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -302,6 +378,10 @@ export type RevisionCreateManyInput = {
   questionId: string
   revisionCount: number
   revisionRemark?: string | null
+  reviewType?: string | null
+  reviewScore?: number | null
+  reviewManagementPoint?: number | null
+  resultingPriorityScore?: number | null
   revisitedAt?: Date | string
 }
 
@@ -309,6 +389,10 @@ export type RevisionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
   revisionRemark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewManagementPoint?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultingPriorityScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisitedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -317,6 +401,10 @@ export type RevisionUncheckedUpdateManyInput = {
   questionId?: Prisma.StringFieldUpdateOperationsInput | string
   revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
   revisionRemark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewManagementPoint?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultingPriorityScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisitedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -340,11 +428,18 @@ export type RevisionCountOrderByAggregateInput = {
   questionId?: Prisma.SortOrder
   revisionCount?: Prisma.SortOrder
   revisionRemark?: Prisma.SortOrder
+  reviewType?: Prisma.SortOrder
+  reviewScore?: Prisma.SortOrder
+  reviewManagementPoint?: Prisma.SortOrder
+  resultingPriorityScore?: Prisma.SortOrder
   revisitedAt?: Prisma.SortOrder
 }
 
 export type RevisionAvgOrderByAggregateInput = {
   revisionCount?: Prisma.SortOrder
+  reviewScore?: Prisma.SortOrder
+  reviewManagementPoint?: Prisma.SortOrder
+  resultingPriorityScore?: Prisma.SortOrder
 }
 
 export type RevisionMaxOrderByAggregateInput = {
@@ -352,6 +447,10 @@ export type RevisionMaxOrderByAggregateInput = {
   questionId?: Prisma.SortOrder
   revisionCount?: Prisma.SortOrder
   revisionRemark?: Prisma.SortOrder
+  reviewType?: Prisma.SortOrder
+  reviewScore?: Prisma.SortOrder
+  reviewManagementPoint?: Prisma.SortOrder
+  resultingPriorityScore?: Prisma.SortOrder
   revisitedAt?: Prisma.SortOrder
 }
 
@@ -360,11 +459,18 @@ export type RevisionMinOrderByAggregateInput = {
   questionId?: Prisma.SortOrder
   revisionCount?: Prisma.SortOrder
   revisionRemark?: Prisma.SortOrder
+  reviewType?: Prisma.SortOrder
+  reviewScore?: Prisma.SortOrder
+  reviewManagementPoint?: Prisma.SortOrder
+  resultingPriorityScore?: Prisma.SortOrder
   revisitedAt?: Prisma.SortOrder
 }
 
 export type RevisionSumOrderByAggregateInput = {
   revisionCount?: Prisma.SortOrder
+  reviewScore?: Prisma.SortOrder
+  reviewManagementPoint?: Prisma.SortOrder
+  resultingPriorityScore?: Prisma.SortOrder
 }
 
 export type RevisionCreateNestedManyWithoutQuestionInput = {
@@ -409,18 +515,14 @@ export type RevisionUncheckedUpdateManyWithoutQuestionNestedInput = {
   deleteMany?: Prisma.RevisionScalarWhereInput | Prisma.RevisionScalarWhereInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type RevisionCreateWithoutQuestionInput = {
   id?: string
   revisionCount: number
   revisionRemark?: string | null
+  reviewType?: string | null
+  reviewScore?: number | null
+  reviewManagementPoint?: number | null
+  resultingPriorityScore?: number | null
   revisitedAt?: Date | string
 }
 
@@ -428,6 +530,10 @@ export type RevisionUncheckedCreateWithoutQuestionInput = {
   id?: string
   revisionCount: number
   revisionRemark?: string | null
+  reviewType?: string | null
+  reviewScore?: number | null
+  reviewManagementPoint?: number | null
+  resultingPriorityScore?: number | null
   revisitedAt?: Date | string
 }
 
@@ -465,6 +571,10 @@ export type RevisionScalarWhereInput = {
   questionId?: Prisma.StringFilter<"Revision"> | string
   revisionCount?: Prisma.IntFilter<"Revision"> | number
   revisionRemark?: Prisma.StringNullableFilter<"Revision"> | string | null
+  reviewType?: Prisma.StringNullableFilter<"Revision"> | string | null
+  reviewScore?: Prisma.IntNullableFilter<"Revision"> | number | null
+  reviewManagementPoint?: Prisma.IntNullableFilter<"Revision"> | number | null
+  resultingPriorityScore?: Prisma.IntNullableFilter<"Revision"> | number | null
   revisitedAt?: Prisma.DateTimeFilter<"Revision"> | Date | string
 }
 
@@ -472,6 +582,10 @@ export type RevisionCreateManyQuestionInput = {
   id?: string
   revisionCount: number
   revisionRemark?: string | null
+  reviewType?: string | null
+  reviewScore?: number | null
+  reviewManagementPoint?: number | null
+  resultingPriorityScore?: number | null
   revisitedAt?: Date | string
 }
 
@@ -479,6 +593,10 @@ export type RevisionUpdateWithoutQuestionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
   revisionRemark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewManagementPoint?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultingPriorityScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisitedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -486,6 +604,10 @@ export type RevisionUncheckedUpdateWithoutQuestionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
   revisionRemark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewManagementPoint?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultingPriorityScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisitedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -493,6 +615,10 @@ export type RevisionUncheckedUpdateManyWithoutQuestionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
   revisionRemark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewManagementPoint?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  resultingPriorityScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   revisitedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -503,6 +629,10 @@ export type RevisionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   questionId?: boolean
   revisionCount?: boolean
   revisionRemark?: boolean
+  reviewType?: boolean
+  reviewScore?: boolean
+  reviewManagementPoint?: boolean
+  resultingPriorityScore?: boolean
   revisitedAt?: boolean
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["revision"]>
@@ -512,6 +642,10 @@ export type RevisionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   questionId?: boolean
   revisionCount?: boolean
   revisionRemark?: boolean
+  reviewType?: boolean
+  reviewScore?: boolean
+  reviewManagementPoint?: boolean
+  resultingPriorityScore?: boolean
   revisitedAt?: boolean
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["revision"]>
@@ -521,6 +655,10 @@ export type RevisionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   questionId?: boolean
   revisionCount?: boolean
   revisionRemark?: boolean
+  reviewType?: boolean
+  reviewScore?: boolean
+  reviewManagementPoint?: boolean
+  resultingPriorityScore?: boolean
   revisitedAt?: boolean
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["revision"]>
@@ -530,10 +668,14 @@ export type RevisionSelectScalar = {
   questionId?: boolean
   revisionCount?: boolean
   revisionRemark?: boolean
+  reviewType?: boolean
+  reviewScore?: boolean
+  reviewManagementPoint?: boolean
+  resultingPriorityScore?: boolean
   revisitedAt?: boolean
 }
 
-export type RevisionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "questionId" | "revisionCount" | "revisionRemark" | "revisitedAt", ExtArgs["result"]["revision"]>
+export type RevisionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "questionId" | "revisionCount" | "revisionRemark" | "reviewType" | "reviewScore" | "reviewManagementPoint" | "resultingPriorityScore" | "revisitedAt", ExtArgs["result"]["revision"]>
 export type RevisionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
 }
@@ -554,6 +696,10 @@ export type $RevisionPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     questionId: string
     revisionCount: number
     revisionRemark: string | null
+    reviewType: string | null
+    reviewScore: number | null
+    reviewManagementPoint: number | null
+    resultingPriorityScore: number | null
     revisitedAt: Date
   }, ExtArgs["result"]["revision"]>
   composites: {}
@@ -983,6 +1129,10 @@ export interface RevisionFieldRefs {
   readonly questionId: Prisma.FieldRef<"Revision", 'String'>
   readonly revisionCount: Prisma.FieldRef<"Revision", 'Int'>
   readonly revisionRemark: Prisma.FieldRef<"Revision", 'String'>
+  readonly reviewType: Prisma.FieldRef<"Revision", 'String'>
+  readonly reviewScore: Prisma.FieldRef<"Revision", 'Int'>
+  readonly reviewManagementPoint: Prisma.FieldRef<"Revision", 'Int'>
+  readonly resultingPriorityScore: Prisma.FieldRef<"Revision", 'Int'>
   readonly revisitedAt: Prisma.FieldRef<"Revision", 'DateTime'>
 }
     

@@ -60,6 +60,78 @@
   line-height: 1.7;
 }
 
+.revision-heap-link {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 9px;
+  margin-top: 21px;
+  padding: 0 13px;
+  border: 1px solid rgb(103 232 249 / 28%);
+  border-radius: 10px;
+  background: linear-gradient(110deg, rgb(34 211 238 / 12%), rgb(34 211 238 / 5%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
+  color: #b7f4f4;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.dashboard-feature-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cycle-pattern-link {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 9px;
+  margin-top: 21px;
+  padding: 0 13px;
+  border: 1px solid rgb(167 139 250 / 25%);
+  border-radius: 10px;
+  background: linear-gradient(110deg, rgb(167 139 250 / 9%), rgb(167 139 250 / 4%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
+  color: #d3c7ff;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.cycle-pattern-link svg:last-child {
+  color: #b7a5ff;
+  transition: transform 160ms ease;
+}
+
+.cycle-pattern-link:hover {
+  transform: translateY(-2px);
+  border-color: rgb(167 139 250 / 45%);
+  background: linear-gradient(110deg, rgb(167 139 250 / 15%), rgb(167 139 250 / 7%));
+}
+
+.cycle-pattern-link:hover svg:last-child {
+  transform: translateX(3px);
+}
+
+.revision-heap-link svg:last-child {
+  color: #70e4dc;
+  transition: transform 160ms ease;
+}
+
+.revision-heap-link:hover {
+  transform: translateY(-2px);
+  border-color: rgb(103 232 249 / 48%);
+  background: linear-gradient(110deg, rgb(34 211 238 / 19%), rgb(34 211 238 / 8%));
+}
+
+.revision-heap-link:hover svg:last-child {
+  transform: translateX(3px);
+}
+
 .hero-mark {
   position: relative;
   display: grid;
@@ -372,7 +444,7 @@
 
 .question-table {
   width: 100%;
-  min-width: 880px;
+  min-width: 1020px;
   border-collapse: collapse;
   text-align: left;
 }
@@ -410,11 +482,11 @@
 }
 
 .question-table th:nth-child(5) {
-  min-width: 210px;
+  min-width: 230px;
 }
 
 .question-table th:nth-child(6) {
-  min-width: 150px;
+  min-width: 190px;
 }
 
 .problem-title {
@@ -482,6 +554,40 @@
   margin-top: 7px;
 }
 
+.question-status-cell {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+
+.importance-toggle {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 7px;
+  background: rgb(255 255 255 / 3%);
+  color: #aab4c0;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.importance-toggle:hover,
+.importance-toggle.is-important {
+  border-color: rgb(251 191 36 / 28%);
+  background: rgb(251 191 36 / 8%);
+  color: #fcd783;
+}
+
+.importance-toggle:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
 .review-status-badges span {
   display: inline-flex;
   padding: 3px 6px;
@@ -491,6 +597,18 @@
   color: #9cebf3;
   font-size: 9px;
   line-height: 1.4;
+}
+
+.review-status-badges .top-priority-badge {
+  border-color: rgb(251 191 36 / 18%);
+  background: rgb(251 191 36 / 7%);
+  color: #fcd783;
+}
+
+.review-status-badges .no-revision-badge {
+  border-color: rgb(148 163 184 / 16%);
+  background: rgb(148 163 184 / 6%);
+  color: #aab6c3;
 }
 
 .table-muted {
@@ -632,6 +750,14 @@
   .dashboard-hero p {
     max-width: 320px;
     font-size: 12px;
+  }
+
+  .dashboard-feature-links {
+    display: grid;
+  }
+
+  .dashboard-feature-links button {
+    width: fit-content;
   }
 
   .hero-mark {

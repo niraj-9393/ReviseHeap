@@ -24,6 +24,10 @@ model User {
   migrateQuestions      MigrateQuestions[]
   solveReviewOptions    Json?
   revisionReviewOptions Json?
+  revisionQueueState    RevisionQueueState?
+  cyclePatterns         CyclePattern[]      @relation("CyclePatternOwner")
+  revisionCycles        RevisionCycle[]     @relation("RevisionCycleOwner")
+  activeRevisionCycle   RevisionCycle?      @relation("ActiveRevisionCycle")
 
   @@unique([email])
   @@map("user")
@@ -82,16 +86,29 @@ model Verification {
 model Question {
   id String @id @default(uuid())
 
-  name               String
-  url                String
-  platform           String
-  difficulty         String?
-  userDifficulty     String?
-  remark             String?
-  solvedRemark       String?
-  isImportant        Boolean @default(false)
-  revisionsCompleted Boolean @default(false)
-  userId             String
+  name                  String
+  url                   String
+  platform              String
+  difficulty            String?
+  userDifficulty        String?
+  remark                String?
+  solvedRemark          String?
+  isImportant           Boolean   @default(false)
+  revisionsCompleted    Boolean   @default(false)
+  userId                String
+  solvedExperience      String?
+  priorityScore         Int       @default(25)
+  revisionCount         Int       @default(0)
+  topPriority           Boolean   @default(false)
+  topPriorityAt         DateTime?
+  topPrioritySequence   Int?
+  noMoreRevision        Boolean   @default(false)
+  lastQueuedAt          DateTime  @default(now())
+  queueSequence         Int       @default(0)
+  lastRevisedAt         DateTime?
+  revisionSessionId     String?   @unique
+  revisionStartedAt     DateTime?
+  revisionLockExpiresAt DateTime?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -102,19 +119,93 @@ model Question {
   updatedAt DateTime @updatedAt
 
   @@index([userId])
+  @@index([userId, noMoreRevision, priorityScore, lastQueuedAt, queueSequence])
+  @@index([userId, topPriority, topPriorityAt, topPrioritySequence])
+  @@index([userId, revisionLockExpiresAt])
 }
 
 model Revision {
-  id             String   @id @default(uuid())
-  questionId     String
-  revisionCount  Int
-  revisionRemark String?
-  revisitedAt    DateTime @default(now())
+  id                     String   @id @default(uuid())
+  questionId             String
+  revisionCount          Int
+  revisionRemark         String?
+  reviewType             String?
+  reviewScore            Int?
+  reviewManagementPoint  Int?
+  resultingPriorityScore Int?
+  revisitedAt            DateTime @default(now())
 
   question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
 
   @@unique([questionId, revisionCount])
   @@index([questionId])
+}
+
+model RevisionQueueState {
+  userId                       String   @id
+  highPrioritySelectionsRemain Int      @default(3)
+  lowPrioritySelectionsRemain  Int      @default(0)
+  nextQueueSequence            Int      @default(1)
+  updatedAt                    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model CyclePattern {
+  id          String   @id @default(uuid())
+  userId      String
+  name        String
+  nameKey     String
+  description String?
+  position    Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user     User                   @relation("CyclePatternOwner", fields: [userId], references: [id], onDelete: Cascade)
+  progress CyclePatternProgress[]
+
+  @@unique([userId, nameKey])
+  @@unique([id, userId])
+  @@index([userId, isActive, position])
+}
+
+model RevisionCycle {
+  id            String    @id @default(uuid())
+  userId        String
+  currentUserId String?   @unique
+  cycleNumber   Int
+  startedAt     DateTime  @default(now())
+  completedAt   DateTime?
+  createdAt     DateTime  @default(now())
+
+  user        User                   @relation("RevisionCycleOwner", fields: [userId], references: [id], onDelete: Cascade)
+  currentUser User?                  @relation("ActiveRevisionCycle", fields: [currentUserId], references: [id], onDelete: Cascade)
+  progress    CyclePatternProgress[]
+
+  @@unique([userId, cycleNumber])
+  @@unique([id, userId])
+  @@index([userId, cycleNumber])
+}
+
+model CyclePatternProgress {
+  id          String    @id @default(uuid())
+  userId      String
+  cycleId     String
+  patternId   String
+  patternName String
+  isCompleted Boolean   @default(false)
+  isExcluded  Boolean   @default(false)
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  cycle   RevisionCycle @relation(fields: [cycleId, userId], references: [id, userId], onDelete: Cascade)
+  pattern CyclePattern  @relation(fields: [patternId, userId], references: [id, userId], onDelete: Cascade)
+
+  @@unique([cycleId, patternId])
+  @@index([userId, cycleId])
+  @@index([userId, patternId])
 }
 
 model Tag {

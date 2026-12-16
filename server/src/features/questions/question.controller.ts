@@ -1,6 +1,14 @@
 import type { Request, Response } from "express";
 import { createQuestionSchema } from "./question.types.js";
 import { prisma } from "../../utils/prisma.js";
+import {
+  calculateInitialPriority,
+  resolveRevisionExperience,
+} from "../../services/rpsCalculate.js";
+import {
+  allocateQueueSequence,
+  submitExtensionRevision,
+} from "../revision-heap/revision-heap.service.js";
 
 export const createQuestion = async (req: Request, res: Response) => {
   try {
@@ -32,7 +40,19 @@ export const createQuestion = async (req: Request, res: Response) => {
       userDifficulty,
       remark,
       solvedRemark,
+      solvedExperience,
     } = result.data;
+    const initialPriority = calculateInitialPriority(
+      solvedExperience ?? solvedRemark,
+      userDifficulty ?? difficulty,
+    );
+
+    if (!initialPriority) {
+      return res.status(400).json({
+        success: false,
+        message: "Choose a valid solving experience and Easy, Medium, or Hard difficulty.",
+      });
+    }
 
     const currQuestionTags: string[] = Array.isArray(req.body.tags)
       ? req.body.tags
@@ -48,6 +68,9 @@ export const createQuestion = async (req: Request, res: Response) => {
     ];
 
     const question = await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw<{ id: string }[]>`
+        SELECT id FROM "user" WHERE id = ${userId} FOR UPDATE
+      `;
       const existingQuestion = await tx.question.findFirst({
         where: {
           userId,
@@ -56,12 +79,12 @@ export const createQuestion = async (req: Request, res: Response) => {
         },
       });
 
-      if (existingQuestion) {
+      if (existingQuestion && !existingQuestion.noMoreRevision) {
         throw new Error("QUESTION_ALREADY_EXISTS");
       }
 
-      const newQuestion = await tx.question.create({
-        data: {
+      const queueSequence = await allocateQueueSequence(tx, userId);
+      const questionData = {
           name,
           url,
           platform,
@@ -69,9 +92,34 @@ export const createQuestion = async (req: Request, res: Response) => {
           userDifficulty: userDifficulty ?? null,
           remark: remark ?? null,
           solvedRemark: solvedRemark ?? null,
-          userId,
-        },
-      });
+          solvedExperience: initialPriority.solveExperience,
+          priorityScore: initialPriority.priorityScore,
+          noMoreRevision: false,
+          topPriority: false,
+          topPriorityAt: null,
+          topPrioritySequence: null,
+          lastQueuedAt: new Date(),
+          queueSequence,
+          lastRevisedAt: null,
+          revisionSessionId: null,
+          revisionStartedAt: null,
+          revisionLockExpiresAt: null,
+          revisionsCompleted: false,
+      };
+      const newQuestion = existingQuestion
+        ? await tx.question.update({
+            where: { id: existingQuestion.id },
+            data: questionData,
+          })
+        : await tx.question.create({
+            data: { ...questionData, userId },
+          });
+
+      if (existingQuestion) {
+        await tx.questionTag.deleteMany({
+          where: { questionId: existingQuestion.id },
+        });
+      }
 
       await tx.migrateQuestions.deleteMany({
         where: { userId, url },
@@ -155,7 +203,8 @@ export const updateRevision = async (req: Request, res: Response) => {
       });
     }
 
-    const { questionId, name, url, revisionRemark } = req.body;
+    const { questionId, name, url, revisionRemark, revisionExperience } =
+      req.body;
 
     const existingQuestion = await prisma.question.findFirst({
       where: {
@@ -167,43 +216,60 @@ export const updateRevision = async (req: Request, res: Response) => {
     if (!existingQuestion) {
       return res.status(404).json({
         success: false,
-        message: "Question not found..............",
+        message: "Question not found",
       });
     }
 
-    const latestRevision = await prisma.revision.findFirst({
-      where: {
-        questionId: existingQuestion.id,
-      },
-      orderBy: {
-        revisionCount: "desc",
-      },
-    });
-
-    const nextRevisionCount = latestRevision
-      ? latestRevision.revisionCount + 1
-      : 1;
-
-    const revision = await prisma.$transaction(async (tx) => {
-      const newRevision = await tx.revision.create({
-        data: {
-          questionId: existingQuestion.id,
-          revisionCount: nextRevisionCount,
-          revisionRemark: revisionRemark ?? null,
-        },
+    const experience = resolveRevisionExperience(
+      typeof revisionExperience === "string"
+        ? revisionExperience
+        : typeof revisionRemark === "string"
+          ? revisionRemark
+          : null,
+    );
+    if (!experience) {
+      return res.status(400).json({
+        success: false,
+        message: "Choose a valid revision experience.",
       });
+    }
 
-      await tx.migrateQuestions.deleteMany({
-        where: { userId, url: existingQuestion.url },
+    const result = await submitExtensionRevision(
+      userId,
+      existingQuestion.id,
+      experience,
+      typeof revisionRemark === "string" ? revisionRemark : null,
+    );
+    if (result.status === "locked") {
+      return res.status(409).json({
+        success: false,
+        message: "Complete or release the active revision session first.",
       });
-
-      return newRevision;
-    });
+    }
+    if (result.status === "no_more_revision") {
+      return res.status(409).json({
+        success: false,
+        message: "Reactivate this question by solving it again in the browser extension.",
+      });
+    }
+    if (result.status === "not_found") {
+      return res.status(404).json({
+        success: false,
+        message: "Question not found",
+      });
+    }
+    if (result.status !== "created") {
+      return res.status(400).json({
+        success: false,
+        message: "Choose a valid revision experience.",
+      });
+    }
 
     return res.status(201).json({
       success: true,
       message: "Revision added successfully",
-      data: revision,
+      data: result.revision,
+      priority: result.calculation,
     });
   } catch (error) {
     console.error("Update revision error:", error);
@@ -399,33 +465,58 @@ export const updateQuestion = async (req: Request, res: Response) => {
       });
     }
 
-    const latestRevision = await prisma.revision.findFirst({
-      where: {
-        questionId: question.id,
-      },
-      orderBy: {
-        revisionCount: "desc",
-      },
-    });
+    const revisionRemark =
+      typeof req.body.revisionRemark === "string"
+        ? req.body.revisionRemark
+        : null;
+    const experience = resolveRevisionExperience(
+      typeof req.body.revisionExperience === "string"
+        ? req.body.revisionExperience
+        : revisionRemark,
+    );
+    if (!experience) {
+      return res.status(400).json({
+        success: false,
+        message: "Choose a valid revision experience.",
+      });
+    }
 
-    const nextRevisionCount = latestRevision
-      ? latestRevision.revisionCount + 1
-      : 1;
-
-    const revisionRemark = req.body.revisionRemark ?? null;
-
-    const revision = await prisma.revision.create({
-      data: {
-        questionId: question.id,
-        revisionCount: nextRevisionCount,
-        revisionRemark,
-      },
-    });
+    const result = await submitExtensionRevision(
+      userId,
+      question.id,
+      experience,
+      revisionRemark,
+    );
+    if (result.status === "locked") {
+      return res.status(409).json({
+        success: false,
+        message: "Complete or release the active revision session first.",
+      });
+    }
+    if (result.status === "no_more_revision") {
+      return res.status(409).json({
+        success: false,
+        message: "Reactivate this question by solving it again in the browser extension.",
+      });
+    }
+    if (result.status === "not_found") {
+      return res.status(404).json({
+        success: false,
+        message: "Question not found",
+      });
+    }
+    if (result.status !== "created") {
+      return res.status(400).json({
+        success: false,
+        message: "Choose a valid revision experience.",
+      });
+    }
 
     return res.status(200).json({
       success: true,
       message: "Question updated successfully",
-      data: revision,
+      data: result.revision,
+      priority: result.calculation,
     });
   } catch (error) {
     console.error("Update question error:", error);
@@ -474,6 +565,13 @@ export const qestionSolved = async (req: Request, res: Response) => {
       questionId: solved.id,
       isImportant: solved.isImportant,
       revisionsCompleted: solved.revisionsCompleted,
+      noMoreRevision: solved.noMoreRevision,
+      revisionSessionId:
+        !solved.noMoreRevision &&
+        solved.revisionLockExpiresAt &&
+        solved.revisionLockExpiresAt > new Date()
+          ? solved.revisionSessionId
+          : null,
       message: "question already sovled ",
     });
   } catch (error) {

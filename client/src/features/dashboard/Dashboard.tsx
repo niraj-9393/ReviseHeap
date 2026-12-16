@@ -1,17 +1,21 @@
 import axios from "axios";
 import {
   ArrowDownWideNarrow,
+  ArrowRight,
   Bookmark,
   ExternalLink,
   FileUp,
+  Layers3,
+  ListChecks,
   LoaderCircle,
   Search,
   Settings,
   Save,
+  Star,
   Tag,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../../components/landing/Navbar";
 import { backendUrl } from "../../lib/constants";
@@ -35,6 +39,10 @@ type Question = {
   solvedRemark: string | null;
   isImportant: boolean;
   revisionsCompleted: boolean;
+  priorityScore?: number;
+  revisionCount?: number;
+  topPriority?: boolean;
+  noMoreRevision?: boolean;
   createdAt: string;
   revisions: Revision[];
   tags: { tag: { name: string } }[];
@@ -51,6 +59,10 @@ const Dashboard = () => {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+  const [questionActionError, setQuestionActionError] = useState("");
+  const [updatingImportantIds, setUpdatingImportantIds] = useState<Set<string>>(
+    new Set(),
+  );
   const [migrationCount, setMigrationCount] = useState<number | null>(null);
   const [migrationLoadError, setMigrationLoadError] = useState("");
   const [search, setSearch] = useState("");
@@ -63,38 +75,40 @@ const Dashboard = () => {
   const [isSavingReviewSettings, setIsSavingReviewSettings] = useState(false);
   const [reviewSettingsError, setReviewSettingsError] = useState("");
 
-  useEffect(() => {
-    const loadQuestions = async () => {
-      try {
-        const response = await axios.get(`${API_URL}/`, {
-          withCredentials: true,
-        });
-        const loadedQuestions: unknown = response.data.data;
-        if (!Array.isArray(loadedQuestions)) {
-          throw new Error("Unexpected response while loading saved problems.");
-        }
-        console.log("check 1", response);
-        setQuestions(
-          loadedQuestions.map((question: Question) => ({
-            ...question,
-            revisions: Array.isArray(question.revisions)
-              ? question.revisions
-              : [],
-            tags: Array.isArray(question.tags) ? question.tags : [],
-          })),
-        );
-      } catch (error) {
-        console.error("Could not load saved problems:", error);
-        setLoadError(
-          axios.isAxiosError(error)
-            ? (error.response?.data?.message ?? "Could not load your problems.")
-            : "Could not load your problems.",
-        );
-      } finally {
-        setIsLoading(false);
+  const loadQuestions = useCallback(async () => {
+    setLoadError("");
+    try {
+      const response = await axios.get(`${API_URL}/`, {
+        withCredentials: true,
+      });
+      const loadedQuestions: unknown = response.data.data;
+      if (!Array.isArray(loadedQuestions)) {
+        throw new Error("Unexpected response while loading saved problems.");
       }
-    };
+      setQuestions(
+        loadedQuestions.map((question: Question) => ({
+          ...question,
+          revisions: Array.isArray(question.revisions)
+            ? question.revisions
+            : [],
+          tags: Array.isArray(question.tags) ? question.tags : [],
+        })),
+      );
+    } catch (error) {
+      console.error("Could not load saved problems:", error);
+      setLoadError(
+        axios.isAxiosError(error)
+          ? (error.response?.data?.message ?? "Could not load your problems.")
+          : error instanceof Error
+            ? error.message
+            : "Could not load your problems.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
+  useEffect(() => {
     const loadMigrationCount = async () => {
       try {
         const response = await axios.get(`${backendUrl}/api/migrate/questions`, {
@@ -130,10 +144,62 @@ const Dashboard = () => {
       }
     };
 
-    void loadQuestions();
+    void Promise.resolve().then(loadQuestions);
     void loadMigrationCount();
     void loadReviewOptions();
-  }, []);
+  }, [loadQuestions]);
+
+  useEffect(() => {
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") void loadQuestions();
+    };
+    const intervalId = window.setInterval(refreshWhenVisible, 15_000);
+    window.addEventListener("focus", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener("focus", refreshWhenVisible);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+    };
+  }, [loadQuestions]);
+
+  const toggleImportant = async (question: Question) => {
+    if (updatingImportantIds.has(question.id)) return;
+
+    const isImportant = !question.isImportant;
+    setQuestionActionError("");
+    setUpdatingImportantIds((current) => new Set(current).add(question.id));
+    try {
+      const response = await axios.patch(
+        `${API_URL}/revision-flags`,
+        { questionId: question.id, isImportant },
+        { withCredentials: true },
+      );
+      if (response.data.data?.isImportant !== isImportant) {
+        throw new Error("The importance status was not updated.");
+      }
+      setQuestions((current) =>
+        current.map((item) =>
+          item.id === question.id ? { ...item, isImportant } : item,
+        ),
+      );
+    } catch (error) {
+      setQuestionActionError(
+        axios.isAxiosError(error)
+          ? (error.response?.data?.message ?? "Could not update importance.")
+          : error instanceof Error
+            ? error.message
+            : "Could not update importance.",
+      );
+    } finally {
+      setUpdatingImportantIds((current) => {
+        const updated = new Set(current);
+        updated.delete(question.id);
+        return updated;
+      });
+    }
+  };
 
   const updateReviewLabel = (
     type: keyof ReviewOptions,
@@ -242,6 +308,26 @@ const Dashboard = () => {
               Every solved problem is progress. Keep your approach, lessons, and
               next review in one place.
             </p>
+            <div className="dashboard-feature-links">
+              <button
+                type="button"
+                className="revision-heap-link"
+                onClick={() => navigate("/dashboard/revision-heap")}
+              >
+                <Layers3 size={16} />
+                Open Revision Heap
+                <ArrowRight size={15} />
+              </button>
+              <button
+                type="button"
+                className="cycle-pattern-link"
+                onClick={() => navigate("/dashboard/cycle-revision")}
+              >
+                <ListChecks size={16} />
+                Cycle Pattern Revision
+                <ArrowRight size={15} />
+              </button>
+            </div>
           </div>
           <div className="hero-mark" aria-hidden="true">
             <Bookmark size={26} />
@@ -431,6 +517,11 @@ const Dashboard = () => {
               {loadError}
             </div>
           )}
+          {questionActionError && (
+            <div className="dashboard-message error-message" role="alert">
+              {questionActionError}
+            </div>
+          )}
           {isLoading ? (
             <div className="empty-library">
               <LoaderCircle className="loading-icon" size={25} />
@@ -473,20 +564,13 @@ const Dashboard = () => {
                     <th scope="col">Difficulty</th>
                     <th scope="col">Platform</th>
                     <th scope="col">Revision count</th>
-                    <th scope="col">Review</th>
+                    <th scope="col">What did you learn?</th>
+                    <th scope="col">Status</th>
                     <th scope="col">Tags</th>
                   </tr>
                 </thead>
                 <tbody>
                   {visibleQuestions.map((question) => {
-                    const latestRevision = [...question.revisions].sort(
-                      (a, b) => b.revisionCount - a.revisionCount,
-                    )[0];
-                    const review =
-                      latestRevision?.revisionRemark ||
-                      question.solvedRemark ||
-                      question.remark;
-
                     return (
                       <tr key={question.id}>
                         <td>
@@ -518,17 +602,60 @@ const Dashboard = () => {
                         </td>
                         <td>
                           <span className="table-revision-count">
-                            {question.revisions.length}
+                            {question.revisionCount ?? question.revisions.length}
                           </span>
                         </td>
                         <td className="review-cell">
-                          <div>{review || <span className="table-muted">—</span>}</div>
-                          {(question.isImportant || question.revisionsCompleted) && (
-                            <div className="review-status-badges">
-                              {question.isImportant && <span>Very important</span>}
-                              {question.revisionsCompleted && <span>Revisions complete</span>}
-                            </div>
-                          )}
+                          <div>{question.remark || <span className="table-muted">—</span>}</div>
+                        </td>
+                        <td>
+                          <div className="question-status-cell">
+                            <button
+                              className={`importance-toggle${question.isImportant ? " is-important" : ""}`}
+                              type="button"
+                              aria-label={
+                                question.isImportant
+                                  ? `Remove ${question.name} from important`
+                                  : `Mark ${question.name} as important`
+                              }
+                              aria-pressed={question.isImportant}
+                              disabled={updatingImportantIds.has(question.id)}
+                              onClick={() => void toggleImportant(question)}
+                            >
+                              <Star
+                                size={13}
+                                fill={question.isImportant ? "currentColor" : "none"}
+                              />
+                              {updatingImportantIds.has(question.id)
+                                ? "Saving..."
+                                : question.isImportant
+                                  ? "Important"
+                                  : "Mark important"}
+                            </button>
+                            {(question.revisionsCompleted ||
+                              question.topPriority ||
+                              question.noMoreRevision ||
+                              question.priorityScore !== undefined) && (
+                              <div className="review-status-badges">
+                                {question.revisionsCompleted && (
+                                  <span>Revisions complete</span>
+                                )}
+                                {question.topPriority && (
+                                  <span className="top-priority-badge">
+                                    Top priority
+                                  </span>
+                                )}
+                                {question.noMoreRevision && (
+                                  <span className="no-revision-badge">
+                                    No more revision
+                                  </span>
+                                )}
+                                {question.priorityScore !== undefined && (
+                                  <span>RPS {question.priorityScore}</span>
+                                )}
+                              </div>
+                            )}
+                          </div>
                         </td>
                         <td>
                           {question.tags.length > 0 ? (

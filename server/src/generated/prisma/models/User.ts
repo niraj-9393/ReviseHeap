@@ -211,6 +211,10 @@ export type UserWhereInput = {
   questions?: Prisma.QuestionListRelationFilter
   tags?: Prisma.TagListRelationFilter
   migrateQuestions?: Prisma.MigrateQuestionsListRelationFilter
+  revisionQueueState?: Prisma.XOR<Prisma.RevisionQueueStateNullableScalarRelationFilter, Prisma.RevisionQueueStateWhereInput> | null
+  cyclePatterns?: Prisma.CyclePatternListRelationFilter
+  revisionCycles?: Prisma.RevisionCycleListRelationFilter
+  activeRevisionCycle?: Prisma.XOR<Prisma.RevisionCycleNullableScalarRelationFilter, Prisma.RevisionCycleWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -228,6 +232,10 @@ export type UserOrderByWithRelationInput = {
   questions?: Prisma.QuestionOrderByRelationAggregateInput
   tags?: Prisma.TagOrderByRelationAggregateInput
   migrateQuestions?: Prisma.MigrateQuestionsOrderByRelationAggregateInput
+  revisionQueueState?: Prisma.RevisionQueueStateOrderByWithRelationInput
+  cyclePatterns?: Prisma.CyclePatternOrderByRelationAggregateInput
+  revisionCycles?: Prisma.RevisionCycleOrderByRelationAggregateInput
+  activeRevisionCycle?: Prisma.RevisionCycleOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -248,6 +256,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   questions?: Prisma.QuestionListRelationFilter
   tags?: Prisma.TagListRelationFilter
   migrateQuestions?: Prisma.MigrateQuestionsListRelationFilter
+  revisionQueueState?: Prisma.XOR<Prisma.RevisionQueueStateNullableScalarRelationFilter, Prisma.RevisionQueueStateWhereInput> | null
+  cyclePatterns?: Prisma.CyclePatternListRelationFilter
+  revisionCycles?: Prisma.RevisionCycleListRelationFilter
+  activeRevisionCycle?: Prisma.XOR<Prisma.RevisionCycleNullableScalarRelationFilter, Prisma.RevisionCycleWhereInput> | null
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -295,6 +307,10 @@ export type UserCreateInput = {
   questions?: Prisma.QuestionCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   migrateQuestions?: Prisma.MigrateQuestionsCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleCreateNestedOneWithoutCurrentUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -312,6 +328,10 @@ export type UserUncheckedCreateInput = {
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   migrateQuestions?: Prisma.MigrateQuestionsUncheckedCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedCreateNestedOneWithoutCurrentUserInput
 }
 
 export type UserUpdateInput = {
@@ -329,6 +349,10 @@ export type UserUpdateInput = {
   questions?: Prisma.QuestionUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   migrateQuestions?: Prisma.MigrateQuestionsUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUpdateOneWithoutCurrentUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -346,6 +370,10 @@ export type UserUncheckedUpdateInput = {
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   migrateQuestions?: Prisma.MigrateQuestionsUncheckedUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedUpdateOneWithoutCurrentUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -421,6 +449,11 @@ export type UserScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput
 }
 
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -479,6 +512,64 @@ export type UserUpdateOneRequiredWithoutQuestionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutQuestionsInput, Prisma.UserUpdateWithoutQuestionsInput>, Prisma.UserUncheckedUpdateWithoutQuestionsInput>
 }
 
+export type UserCreateNestedOneWithoutRevisionQueueStateInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRevisionQueueStateInput, Prisma.UserUncheckedCreateWithoutRevisionQueueStateInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRevisionQueueStateInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRevisionQueueStateNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRevisionQueueStateInput, Prisma.UserUncheckedCreateWithoutRevisionQueueStateInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRevisionQueueStateInput
+  upsert?: Prisma.UserUpsertWithoutRevisionQueueStateInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRevisionQueueStateInput, Prisma.UserUpdateWithoutRevisionQueueStateInput>, Prisma.UserUncheckedUpdateWithoutRevisionQueueStateInput>
+}
+
+export type UserCreateNestedOneWithoutCyclePatternsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCyclePatternsInput, Prisma.UserUncheckedCreateWithoutCyclePatternsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCyclePatternsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCyclePatternsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCyclePatternsInput, Prisma.UserUncheckedCreateWithoutCyclePatternsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCyclePatternsInput
+  upsert?: Prisma.UserUpsertWithoutCyclePatternsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCyclePatternsInput, Prisma.UserUpdateWithoutCyclePatternsInput>, Prisma.UserUncheckedUpdateWithoutCyclePatternsInput>
+}
+
+export type UserCreateNestedOneWithoutRevisionCyclesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRevisionCyclesInput, Prisma.UserUncheckedCreateWithoutRevisionCyclesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRevisionCyclesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutActiveRevisionCycleInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActiveRevisionCycleInput, Prisma.UserUncheckedCreateWithoutActiveRevisionCycleInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActiveRevisionCycleInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRevisionCyclesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRevisionCyclesInput, Prisma.UserUncheckedCreateWithoutRevisionCyclesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRevisionCyclesInput
+  upsert?: Prisma.UserUpsertWithoutRevisionCyclesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRevisionCyclesInput, Prisma.UserUpdateWithoutRevisionCyclesInput>, Prisma.UserUncheckedUpdateWithoutRevisionCyclesInput>
+}
+
+export type UserUpdateOneWithoutActiveRevisionCycleNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActiveRevisionCycleInput, Prisma.UserUncheckedCreateWithoutActiveRevisionCycleInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActiveRevisionCycleInput
+  upsert?: Prisma.UserUpsertWithoutActiveRevisionCycleInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutActiveRevisionCycleInput, Prisma.UserUpdateWithoutActiveRevisionCycleInput>, Prisma.UserUncheckedUpdateWithoutActiveRevisionCycleInput>
+}
+
 export type UserCreateNestedOneWithoutTagsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutTagsInput, Prisma.UserUncheckedCreateWithoutTagsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutTagsInput
@@ -521,6 +612,10 @@ export type UserCreateWithoutSessionsInput = {
   questions?: Prisma.QuestionCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   migrateQuestions?: Prisma.MigrateQuestionsCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleCreateNestedOneWithoutCurrentUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -537,6 +632,10 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   migrateQuestions?: Prisma.MigrateQuestionsUncheckedCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedCreateNestedOneWithoutCurrentUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -569,6 +668,10 @@ export type UserUpdateWithoutSessionsInput = {
   questions?: Prisma.QuestionUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   migrateQuestions?: Prisma.MigrateQuestionsUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUpdateOneWithoutCurrentUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -585,6 +688,10 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   migrateQuestions?: Prisma.MigrateQuestionsUncheckedUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedUpdateOneWithoutCurrentUserNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -601,6 +708,10 @@ export type UserCreateWithoutAccountsInput = {
   questions?: Prisma.QuestionCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   migrateQuestions?: Prisma.MigrateQuestionsCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleCreateNestedOneWithoutCurrentUserInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -617,6 +728,10 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   migrateQuestions?: Prisma.MigrateQuestionsUncheckedCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedCreateNestedOneWithoutCurrentUserInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -649,6 +764,10 @@ export type UserUpdateWithoutAccountsInput = {
   questions?: Prisma.QuestionUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   migrateQuestions?: Prisma.MigrateQuestionsUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUpdateOneWithoutCurrentUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -665,6 +784,10 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   migrateQuestions?: Prisma.MigrateQuestionsUncheckedUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedUpdateOneWithoutCurrentUserNestedInput
 }
 
 export type UserCreateWithoutQuestionsInput = {
@@ -681,6 +804,10 @@ export type UserCreateWithoutQuestionsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   migrateQuestions?: Prisma.MigrateQuestionsCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleCreateNestedOneWithoutCurrentUserInput
 }
 
 export type UserUncheckedCreateWithoutQuestionsInput = {
@@ -697,6 +824,10 @@ export type UserUncheckedCreateWithoutQuestionsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   migrateQuestions?: Prisma.MigrateQuestionsUncheckedCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedCreateNestedOneWithoutCurrentUserInput
 }
 
 export type UserCreateOrConnectWithoutQuestionsInput = {
@@ -729,6 +860,10 @@ export type UserUpdateWithoutQuestionsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   migrateQuestions?: Prisma.MigrateQuestionsUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUpdateOneWithoutCurrentUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuestionsInput = {
@@ -745,6 +880,394 @@ export type UserUncheckedUpdateWithoutQuestionsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   migrateQuestions?: Prisma.MigrateQuestionsUncheckedUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedUpdateOneWithoutCurrentUserNestedInput
+}
+
+export type UserCreateWithoutRevisionQueueStateInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  migrateQuestions?: Prisma.MigrateQuestionsCreateNestedManyWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleCreateNestedOneWithoutCurrentUserInput
+}
+
+export type UserUncheckedCreateWithoutRevisionQueueStateInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  migrateQuestions?: Prisma.MigrateQuestionsUncheckedCreateNestedManyWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedCreateNestedOneWithoutCurrentUserInput
+}
+
+export type UserCreateOrConnectWithoutRevisionQueueStateInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRevisionQueueStateInput, Prisma.UserUncheckedCreateWithoutRevisionQueueStateInput>
+}
+
+export type UserUpsertWithoutRevisionQueueStateInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRevisionQueueStateInput, Prisma.UserUncheckedUpdateWithoutRevisionQueueStateInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRevisionQueueStateInput, Prisma.UserUncheckedCreateWithoutRevisionQueueStateInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRevisionQueueStateInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRevisionQueueStateInput, Prisma.UserUncheckedUpdateWithoutRevisionQueueStateInput>
+}
+
+export type UserUpdateWithoutRevisionQueueStateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  migrateQuestions?: Prisma.MigrateQuestionsUpdateManyWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUpdateOneWithoutCurrentUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRevisionQueueStateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  migrateQuestions?: Prisma.MigrateQuestionsUncheckedUpdateManyWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedUpdateOneWithoutCurrentUserNestedInput
+}
+
+export type UserCreateWithoutCyclePatternsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  migrateQuestions?: Prisma.MigrateQuestionsCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateCreateNestedOneWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleCreateNestedOneWithoutCurrentUserInput
+}
+
+export type UserUncheckedCreateWithoutCyclePatternsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  migrateQuestions?: Prisma.MigrateQuestionsUncheckedCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedCreateNestedOneWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedCreateNestedOneWithoutCurrentUserInput
+}
+
+export type UserCreateOrConnectWithoutCyclePatternsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCyclePatternsInput, Prisma.UserUncheckedCreateWithoutCyclePatternsInput>
+}
+
+export type UserUpsertWithoutCyclePatternsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCyclePatternsInput, Prisma.UserUncheckedUpdateWithoutCyclePatternsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCyclePatternsInput, Prisma.UserUncheckedCreateWithoutCyclePatternsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCyclePatternsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCyclePatternsInput, Prisma.UserUncheckedUpdateWithoutCyclePatternsInput>
+}
+
+export type UserUpdateWithoutCyclePatternsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  migrateQuestions?: Prisma.MigrateQuestionsUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUpdateOneWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUpdateOneWithoutCurrentUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCyclePatternsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  migrateQuestions?: Prisma.MigrateQuestionsUncheckedUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedUpdateOneWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedUpdateOneWithoutCurrentUserNestedInput
+}
+
+export type UserCreateWithoutRevisionCyclesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  migrateQuestions?: Prisma.MigrateQuestionsCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleCreateNestedOneWithoutCurrentUserInput
+}
+
+export type UserUncheckedCreateWithoutRevisionCyclesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  migrateQuestions?: Prisma.MigrateQuestionsUncheckedCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedCreateNestedOneWithoutCurrentUserInput
+}
+
+export type UserCreateOrConnectWithoutRevisionCyclesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRevisionCyclesInput, Prisma.UserUncheckedCreateWithoutRevisionCyclesInput>
+}
+
+export type UserCreateWithoutActiveRevisionCycleInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  migrateQuestions?: Prisma.MigrateQuestionsCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutActiveRevisionCycleInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  migrateQuestions?: Prisma.MigrateQuestionsUncheckedCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutActiveRevisionCycleInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutActiveRevisionCycleInput, Prisma.UserUncheckedCreateWithoutActiveRevisionCycleInput>
+}
+
+export type UserUpsertWithoutRevisionCyclesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRevisionCyclesInput, Prisma.UserUncheckedUpdateWithoutRevisionCyclesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRevisionCyclesInput, Prisma.UserUncheckedCreateWithoutRevisionCyclesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRevisionCyclesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRevisionCyclesInput, Prisma.UserUncheckedUpdateWithoutRevisionCyclesInput>
+}
+
+export type UserUpdateWithoutRevisionCyclesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  migrateQuestions?: Prisma.MigrateQuestionsUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUpdateOneWithoutCurrentUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRevisionCyclesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  migrateQuestions?: Prisma.MigrateQuestionsUncheckedUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedUpdateOneWithoutCurrentUserNestedInput
+}
+
+export type UserUpsertWithoutActiveRevisionCycleInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutActiveRevisionCycleInput, Prisma.UserUncheckedUpdateWithoutActiveRevisionCycleInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutActiveRevisionCycleInput, Prisma.UserUncheckedCreateWithoutActiveRevisionCycleInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutActiveRevisionCycleInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutActiveRevisionCycleInput, Prisma.UserUncheckedUpdateWithoutActiveRevisionCycleInput>
+}
+
+export type UserUpdateWithoutActiveRevisionCycleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  migrateQuestions?: Prisma.MigrateQuestionsUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutActiveRevisionCycleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  solveReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  revisionReviewOptions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  migrateQuestions?: Prisma.MigrateQuestionsUncheckedUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTagsInput = {
@@ -761,6 +1284,10 @@ export type UserCreateWithoutTagsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   questions?: Prisma.QuestionCreateNestedManyWithoutUserInput
   migrateQuestions?: Prisma.MigrateQuestionsCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleCreateNestedOneWithoutCurrentUserInput
 }
 
 export type UserUncheckedCreateWithoutTagsInput = {
@@ -777,6 +1304,10 @@ export type UserUncheckedCreateWithoutTagsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutUserInput
   migrateQuestions?: Prisma.MigrateQuestionsUncheckedCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedCreateNestedOneWithoutCurrentUserInput
 }
 
 export type UserCreateOrConnectWithoutTagsInput = {
@@ -809,6 +1340,10 @@ export type UserUpdateWithoutTagsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutUserNestedInput
   migrateQuestions?: Prisma.MigrateQuestionsUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUpdateOneWithoutCurrentUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTagsInput = {
@@ -825,6 +1360,10 @@ export type UserUncheckedUpdateWithoutTagsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutUserNestedInput
   migrateQuestions?: Prisma.MigrateQuestionsUncheckedUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedUpdateOneWithoutCurrentUserNestedInput
 }
 
 export type UserCreateWithoutMigrateQuestionsInput = {
@@ -841,6 +1380,10 @@ export type UserCreateWithoutMigrateQuestionsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   questions?: Prisma.QuestionCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleCreateNestedOneWithoutCurrentUserInput
 }
 
 export type UserUncheckedCreateWithoutMigrateQuestionsInput = {
@@ -857,6 +1400,10 @@ export type UserUncheckedCreateWithoutMigrateQuestionsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedCreateNestedOneWithoutUserInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedCreateNestedManyWithoutUserInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedCreateNestedManyWithoutUserInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedCreateNestedOneWithoutCurrentUserInput
 }
 
 export type UserCreateOrConnectWithoutMigrateQuestionsInput = {
@@ -889,6 +1436,10 @@ export type UserUpdateWithoutMigrateQuestionsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUpdateOneWithoutCurrentUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMigrateQuestionsInput = {
@@ -905,6 +1456,10 @@ export type UserUncheckedUpdateWithoutMigrateQuestionsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  revisionQueueState?: Prisma.RevisionQueueStateUncheckedUpdateOneWithoutUserNestedInput
+  cyclePatterns?: Prisma.CyclePatternUncheckedUpdateManyWithoutUserNestedInput
+  revisionCycles?: Prisma.RevisionCycleUncheckedUpdateManyWithoutUserNestedInput
+  activeRevisionCycle?: Prisma.RevisionCycleUncheckedUpdateOneWithoutCurrentUserNestedInput
 }
 
 
@@ -918,6 +1473,8 @@ export type UserCountOutputType = {
   questions: number
   tags: number
   migrateQuestions: number
+  cyclePatterns: number
+  revisionCycles: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -926,6 +1483,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   questions?: boolean | UserCountOutputTypeCountQuestionsArgs
   tags?: boolean | UserCountOutputTypeCountTagsArgs
   migrateQuestions?: boolean | UserCountOutputTypeCountMigrateQuestionsArgs
+  cyclePatterns?: boolean | UserCountOutputTypeCountCyclePatternsArgs
+  revisionCycles?: boolean | UserCountOutputTypeCountRevisionCyclesArgs
 }
 
 /**
@@ -973,6 +1532,20 @@ export type UserCountOutputTypeCountMigrateQuestionsArgs<ExtArgs extends runtime
   where?: Prisma.MigrateQuestionsWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCyclePatternsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CyclePatternWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRevisionCyclesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RevisionCycleWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -989,6 +1562,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   questions?: boolean | Prisma.User$questionsArgs<ExtArgs>
   tags?: boolean | Prisma.User$tagsArgs<ExtArgs>
   migrateQuestions?: boolean | Prisma.User$migrateQuestionsArgs<ExtArgs>
+  revisionQueueState?: boolean | Prisma.User$revisionQueueStateArgs<ExtArgs>
+  cyclePatterns?: boolean | Prisma.User$cyclePatternsArgs<ExtArgs>
+  revisionCycles?: boolean | Prisma.User$revisionCyclesArgs<ExtArgs>
+  activeRevisionCycle?: boolean | Prisma.User$activeRevisionCycleArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1035,6 +1612,10 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   questions?: boolean | Prisma.User$questionsArgs<ExtArgs>
   tags?: boolean | Prisma.User$tagsArgs<ExtArgs>
   migrateQuestions?: boolean | Prisma.User$migrateQuestionsArgs<ExtArgs>
+  revisionQueueState?: boolean | Prisma.User$revisionQueueStateArgs<ExtArgs>
+  cyclePatterns?: boolean | Prisma.User$cyclePatternsArgs<ExtArgs>
+  revisionCycles?: boolean | Prisma.User$revisionCyclesArgs<ExtArgs>
+  activeRevisionCycle?: boolean | Prisma.User$activeRevisionCycleArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1048,6 +1629,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     questions: Prisma.$QuestionPayload<ExtArgs>[]
     tags: Prisma.$TagPayload<ExtArgs>[]
     migrateQuestions: Prisma.$MigrateQuestionsPayload<ExtArgs>[]
+    revisionQueueState: Prisma.$RevisionQueueStatePayload<ExtArgs> | null
+    cyclePatterns: Prisma.$CyclePatternPayload<ExtArgs>[]
+    revisionCycles: Prisma.$RevisionCyclePayload<ExtArgs>[]
+    activeRevisionCycle: Prisma.$RevisionCyclePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1458,6 +2043,10 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   questions<T extends Prisma.User$questionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tags<T extends Prisma.User$tagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   migrateQuestions<T extends Prisma.User$migrateQuestionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$migrateQuestionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MigrateQuestionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  revisionQueueState<T extends Prisma.User$revisionQueueStateArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$revisionQueueStateArgs<ExtArgs>>): Prisma.Prisma__RevisionQueueStateClient<runtime.Types.Result.GetResult<Prisma.$RevisionQueueStatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  cyclePatterns<T extends Prisma.User$cyclePatternsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cyclePatternsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CyclePatternPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  revisionCycles<T extends Prisma.User$revisionCyclesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$revisionCyclesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RevisionCyclePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  activeRevisionCycle<T extends Prisma.User$activeRevisionCycleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$activeRevisionCycleArgs<ExtArgs>>): Prisma.Prisma__RevisionCycleClient<runtime.Types.Result.GetResult<Prisma.$RevisionCyclePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2006,6 +2595,92 @@ export type User$migrateQuestionsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.MigrateQuestionsScalarFieldEnum | Prisma.MigrateQuestionsScalarFieldEnum[]
+}
+
+/**
+ * User.revisionQueueState
+ */
+export type User$revisionQueueStateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RevisionQueueState
+   */
+  select?: Prisma.RevisionQueueStateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RevisionQueueState
+   */
+  omit?: Prisma.RevisionQueueStateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RevisionQueueStateInclude<ExtArgs> | null
+  where?: Prisma.RevisionQueueStateWhereInput
+}
+
+/**
+ * User.cyclePatterns
+ */
+export type User$cyclePatternsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CyclePattern
+   */
+  select?: Prisma.CyclePatternSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CyclePattern
+   */
+  omit?: Prisma.CyclePatternOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CyclePatternInclude<ExtArgs> | null
+  where?: Prisma.CyclePatternWhereInput
+  orderBy?: Prisma.CyclePatternOrderByWithRelationInput | Prisma.CyclePatternOrderByWithRelationInput[]
+  cursor?: Prisma.CyclePatternWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CyclePatternScalarFieldEnum | Prisma.CyclePatternScalarFieldEnum[]
+}
+
+/**
+ * User.revisionCycles
+ */
+export type User$revisionCyclesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RevisionCycle
+   */
+  select?: Prisma.RevisionCycleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RevisionCycle
+   */
+  omit?: Prisma.RevisionCycleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RevisionCycleInclude<ExtArgs> | null
+  where?: Prisma.RevisionCycleWhereInput
+  orderBy?: Prisma.RevisionCycleOrderByWithRelationInput | Prisma.RevisionCycleOrderByWithRelationInput[]
+  cursor?: Prisma.RevisionCycleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RevisionCycleScalarFieldEnum | Prisma.RevisionCycleScalarFieldEnum[]
+}
+
+/**
+ * User.activeRevisionCycle
+ */
+export type User$activeRevisionCycleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RevisionCycle
+   */
+  select?: Prisma.RevisionCycleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RevisionCycle
+   */
+  omit?: Prisma.RevisionCycleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RevisionCycleInclude<ExtArgs> | null
+  where?: Prisma.RevisionCycleWhereInput
 }
 
 /**

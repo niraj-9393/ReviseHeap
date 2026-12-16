@@ -72,6 +72,26 @@ export type Question = Prisma.QuestionModel
  */
 export type Revision = Prisma.RevisionModel
 /**
+ * Model RevisionQueueState
+ * 
+ */
+export type RevisionQueueState = Prisma.RevisionQueueStateModel
+/**
+ * Model CyclePattern
+ * 
+ */
+export type CyclePattern = Prisma.CyclePatternModel
+/**
+ * Model RevisionCycle
+ * 
+ */
+export type RevisionCycle = Prisma.RevisionCycleModel
+/**
+ * Model CyclePatternProgress
+ * 
+ */
+export type CyclePatternProgress = Prisma.CyclePatternProgressModel
+/**
  * Model Tag
  * 
  */

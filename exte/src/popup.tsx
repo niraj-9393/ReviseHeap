@@ -76,6 +76,9 @@ function IndexPopup() {
   // Whether question already exists
   const [isAlreadySolved, setIsAlreadySolved] = useState(false)
   const [questionId, setQuestionId] = useState<string | null>(null)
+  const [activeRevisionSessionId, setActiveRevisionSessionId] = useState<
+    string | null
+  >(null)
 
   useEffect(() => {
     axios
@@ -156,6 +159,7 @@ function IndexPopup() {
       console.log("Checking whether problem is already solved...")
 
       setIsCheckingSolved(true)
+      setActiveRevisionSessionId(null)
 
       try {
         const response = await axios.post(
@@ -172,8 +176,16 @@ function IndexPopup() {
         console.log("Solved response:", response.data)
 
         const solved = response.data.solved === true
-        setIsAlreadySolved(solved)
-        setQuestionId(solved ? response.data.questionId ?? null : null)
+        const needsReactivation = response.data.noMoreRevision === true
+        setIsAlreadySolved(solved && !needsReactivation)
+        setQuestionId(solved && !needsReactivation ? response.data.questionId ?? null : null)
+        setActiveRevisionSessionId(
+          solved &&
+            !needsReactivation &&
+            typeof response.data.revisionSessionId === "string"
+            ? response.data.revisionSessionId
+            : null
+        )
         setIsImportant(response.data.isImportant === true)
         setRevisionsCompleted(response.data.revisionsCompleted === true)
 
@@ -187,6 +199,7 @@ function IndexPopup() {
 
         // Don't accidentally show revision mode
         setIsAlreadySolved(false)
+        setActiveRevisionSessionId(null)
       } finally {
         setIsCheckingSolved(false)
       }
@@ -361,6 +374,7 @@ function IndexPopup() {
           questionId,
           name: problemName,
           url: problemUrl,
+          revisionExperience: revisionStatus,
           revisionRemark: revisionStatus
             ? reviewOptions.revision.find(
                 (option) => option.id === revisionStatus
@@ -370,11 +384,21 @@ function IndexPopup() {
 
         console.log("Revision data:", data)
 
-        const res = await axios.post(
-          "http://localhost:5000/api/question/revision",
-          data,
-          { withCredentials: true }
-        )
+        const res = activeRevisionSessionId
+          ? await axios.post(
+              "http://localhost:5000/api/revision-heap/submit",
+              {
+                revisionSessionId: activeRevisionSessionId,
+                revisionExperience: revisionStatus,
+                revisionRemark: data.revisionRemark
+              },
+              { withCredentials: true }
+            )
+          : await axios.post(
+              "http://localhost:5000/api/question/revision",
+              data,
+              { withCredentials: true }
+            )
         await new Promise((resolve) => setTimeout(resolve, 1000))
 
         console.log("Revision updated successfully")
@@ -410,6 +434,7 @@ function IndexPopup() {
         platform,
         difficulty,
         userDifficulty: yourDifficulty,
+        solvedExperience: solveRemark,
         remark,
         solvedRemark:
           reviewOptions.solve.find((option) => option.id === solveRemark)

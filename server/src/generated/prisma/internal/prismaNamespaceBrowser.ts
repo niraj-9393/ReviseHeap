@@ -57,6 +57,10 @@ export const ModelName = {
   Verification: 'Verification',
   Question: 'Question',
   Revision: 'Revision',
+  RevisionQueueState: 'RevisionQueueState',
+  CyclePattern: 'CyclePattern',
+  RevisionCycle: 'RevisionCycle',
+  CyclePatternProgress: 'CyclePatternProgress',
   Tag: 'Tag',
   QuestionTag: 'QuestionTag',
   MigrateQuestions: 'MigrateQuestions'
@@ -151,6 +155,19 @@ export const QuestionScalarFieldEnum = {
   isImportant: 'isImportant',
   revisionsCompleted: 'revisionsCompleted',
   userId: 'userId',
+  solvedExperience: 'solvedExperience',
+  priorityScore: 'priorityScore',
+  revisionCount: 'revisionCount',
+  topPriority: 'topPriority',
+  topPriorityAt: 'topPriorityAt',
+  topPrioritySequence: 'topPrioritySequence',
+  noMoreRevision: 'noMoreRevision',
+  lastQueuedAt: 'lastQueuedAt',
+  queueSequence: 'queueSequence',
+  lastRevisedAt: 'lastRevisedAt',
+  revisionSessionId: 'revisionSessionId',
+  revisionStartedAt: 'revisionStartedAt',
+  revisionLockExpiresAt: 'revisionLockExpiresAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -163,10 +180,69 @@ export const RevisionScalarFieldEnum = {
   questionId: 'questionId',
   revisionCount: 'revisionCount',
   revisionRemark: 'revisionRemark',
+  reviewType: 'reviewType',
+  reviewScore: 'reviewScore',
+  reviewManagementPoint: 'reviewManagementPoint',
+  resultingPriorityScore: 'resultingPriorityScore',
   revisitedAt: 'revisitedAt'
 } as const
 
 export type RevisionScalarFieldEnum = (typeof RevisionScalarFieldEnum)[keyof typeof RevisionScalarFieldEnum]
+
+
+export const RevisionQueueStateScalarFieldEnum = {
+  userId: 'userId',
+  highPrioritySelectionsRemain: 'highPrioritySelectionsRemain',
+  lowPrioritySelectionsRemain: 'lowPrioritySelectionsRemain',
+  nextQueueSequence: 'nextQueueSequence',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RevisionQueueStateScalarFieldEnum = (typeof RevisionQueueStateScalarFieldEnum)[keyof typeof RevisionQueueStateScalarFieldEnum]
+
+
+export const CyclePatternScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  nameKey: 'nameKey',
+  description: 'description',
+  position: 'position',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CyclePatternScalarFieldEnum = (typeof CyclePatternScalarFieldEnum)[keyof typeof CyclePatternScalarFieldEnum]
+
+
+export const RevisionCycleScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  currentUserId: 'currentUserId',
+  cycleNumber: 'cycleNumber',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type RevisionCycleScalarFieldEnum = (typeof RevisionCycleScalarFieldEnum)[keyof typeof RevisionCycleScalarFieldEnum]
+
+
+export const CyclePatternProgressScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  cycleId: 'cycleId',
+  patternId: 'patternId',
+  patternName: 'patternName',
+  isCompleted: 'isCompleted',
+  isExcluded: 'isExcluded',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CyclePatternProgressScalarFieldEnum = (typeof CyclePatternProgressScalarFieldEnum)[keyof typeof CyclePatternProgressScalarFieldEnum]
 
 
 export const TagScalarFieldEnum = {

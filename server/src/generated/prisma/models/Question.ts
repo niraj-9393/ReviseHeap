@@ -20,8 +20,24 @@ export type QuestionModel = runtime.Types.Result.DefaultSelection<Prisma.$Questi
 
 export type AggregateQuestion = {
   _count: QuestionCountAggregateOutputType | null
+  _avg: QuestionAvgAggregateOutputType | null
+  _sum: QuestionSumAggregateOutputType | null
   _min: QuestionMinAggregateOutputType | null
   _max: QuestionMaxAggregateOutputType | null
+}
+
+export type QuestionAvgAggregateOutputType = {
+  priorityScore: number | null
+  revisionCount: number | null
+  topPrioritySequence: number | null
+  queueSequence: number | null
+}
+
+export type QuestionSumAggregateOutputType = {
+  priorityScore: number | null
+  revisionCount: number | null
+  topPrioritySequence: number | null
+  queueSequence: number | null
 }
 
 export type QuestionMinAggregateOutputType = {
@@ -36,6 +52,19 @@ export type QuestionMinAggregateOutputType = {
   isImportant: boolean | null
   revisionsCompleted: boolean | null
   userId: string | null
+  solvedExperience: string | null
+  priorityScore: number | null
+  revisionCount: number | null
+  topPriority: boolean | null
+  topPriorityAt: Date | null
+  topPrioritySequence: number | null
+  noMoreRevision: boolean | null
+  lastQueuedAt: Date | null
+  queueSequence: number | null
+  lastRevisedAt: Date | null
+  revisionSessionId: string | null
+  revisionStartedAt: Date | null
+  revisionLockExpiresAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,6 +81,19 @@ export type QuestionMaxAggregateOutputType = {
   isImportant: boolean | null
   revisionsCompleted: boolean | null
   userId: string | null
+  solvedExperience: string | null
+  priorityScore: number | null
+  revisionCount: number | null
+  topPriority: boolean | null
+  topPriorityAt: Date | null
+  topPrioritySequence: number | null
+  noMoreRevision: boolean | null
+  lastQueuedAt: Date | null
+  queueSequence: number | null
+  lastRevisedAt: Date | null
+  revisionSessionId: string | null
+  revisionStartedAt: Date | null
+  revisionLockExpiresAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -68,11 +110,38 @@ export type QuestionCountAggregateOutputType = {
   isImportant: number
   revisionsCompleted: number
   userId: number
+  solvedExperience: number
+  priorityScore: number
+  revisionCount: number
+  topPriority: number
+  topPriorityAt: number
+  topPrioritySequence: number
+  noMoreRevision: number
+  lastQueuedAt: number
+  queueSequence: number
+  lastRevisedAt: number
+  revisionSessionId: number
+  revisionStartedAt: number
+  revisionLockExpiresAt: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type QuestionAvgAggregateInputType = {
+  priorityScore?: true
+  revisionCount?: true
+  topPrioritySequence?: true
+  queueSequence?: true
+}
+
+export type QuestionSumAggregateInputType = {
+  priorityScore?: true
+  revisionCount?: true
+  topPrioritySequence?: true
+  queueSequence?: true
+}
 
 export type QuestionMinAggregateInputType = {
   id?: true
@@ -86,6 +155,19 @@ export type QuestionMinAggregateInputType = {
   isImportant?: true
   revisionsCompleted?: true
   userId?: true
+  solvedExperience?: true
+  priorityScore?: true
+  revisionCount?: true
+  topPriority?: true
+  topPriorityAt?: true
+  topPrioritySequence?: true
+  noMoreRevision?: true
+  lastQueuedAt?: true
+  queueSequence?: true
+  lastRevisedAt?: true
+  revisionSessionId?: true
+  revisionStartedAt?: true
+  revisionLockExpiresAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -102,6 +184,19 @@ export type QuestionMaxAggregateInputType = {
   isImportant?: true
   revisionsCompleted?: true
   userId?: true
+  solvedExperience?: true
+  priorityScore?: true
+  revisionCount?: true
+  topPriority?: true
+  topPriorityAt?: true
+  topPrioritySequence?: true
+  noMoreRevision?: true
+  lastQueuedAt?: true
+  queueSequence?: true
+  lastRevisedAt?: true
+  revisionSessionId?: true
+  revisionStartedAt?: true
+  revisionLockExpiresAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -118,6 +213,19 @@ export type QuestionCountAggregateInputType = {
   isImportant?: true
   revisionsCompleted?: true
   userId?: true
+  solvedExperience?: true
+  priorityScore?: true
+  revisionCount?: true
+  topPriority?: true
+  topPriorityAt?: true
+  topPrioritySequence?: true
+  noMoreRevision?: true
+  lastQueuedAt?: true
+  queueSequence?: true
+  lastRevisedAt?: true
+  revisionSessionId?: true
+  revisionStartedAt?: true
+  revisionLockExpiresAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -161,6 +269,18 @@ export type QuestionAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inter
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: QuestionAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: QuestionSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: QuestionMinAggregateInputType
@@ -191,6 +311,8 @@ export type QuestionGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   _count?: QuestionCountAggregateInputType | true
+  _avg?: QuestionAvgAggregateInputType
+  _sum?: QuestionSumAggregateInputType
   _min?: QuestionMinAggregateInputType
   _max?: QuestionMaxAggregateInputType
 }
@@ -207,9 +329,24 @@ export type QuestionGroupByOutputType = {
   isImportant: boolean
   revisionsCompleted: boolean
   userId: string
+  solvedExperience: string | null
+  priorityScore: number
+  revisionCount: number
+  topPriority: boolean
+  topPriorityAt: Date | null
+  topPrioritySequence: number | null
+  noMoreRevision: boolean
+  lastQueuedAt: Date
+  queueSequence: number
+  lastRevisedAt: Date | null
+  revisionSessionId: string | null
+  revisionStartedAt: Date | null
+  revisionLockExpiresAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: QuestionCountAggregateOutputType | null
+  _avg: QuestionAvgAggregateOutputType | null
+  _sum: QuestionSumAggregateOutputType | null
   _min: QuestionMinAggregateOutputType | null
   _max: QuestionMaxAggregateOutputType | null
 }
@@ -244,6 +381,19 @@ export type QuestionWhereInput = {
   isImportant?: Prisma.BoolFilter<"Question"> | boolean
   revisionsCompleted?: Prisma.BoolFilter<"Question"> | boolean
   userId?: Prisma.StringFilter<"Question"> | string
+  solvedExperience?: Prisma.StringNullableFilter<"Question"> | string | null
+  priorityScore?: Prisma.IntFilter<"Question"> | number
+  revisionCount?: Prisma.IntFilter<"Question"> | number
+  topPriority?: Prisma.BoolFilter<"Question"> | boolean
+  topPriorityAt?: Prisma.DateTimeNullableFilter<"Question"> | Date | string | null
+  topPrioritySequence?: Prisma.IntNullableFilter<"Question"> | number | null
+  noMoreRevision?: Prisma.BoolFilter<"Question"> | boolean
+  lastQueuedAt?: Prisma.DateTimeFilter<"Question"> | Date | string
+  queueSequence?: Prisma.IntFilter<"Question"> | number
+  lastRevisedAt?: Prisma.DateTimeNullableFilter<"Question"> | Date | string | null
+  revisionSessionId?: Prisma.StringNullableFilter<"Question"> | string | null
+  revisionStartedAt?: Prisma.DateTimeNullableFilter<"Question"> | Date | string | null
+  revisionLockExpiresAt?: Prisma.DateTimeNullableFilter<"Question"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Question"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Question"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -263,6 +413,19 @@ export type QuestionOrderByWithRelationInput = {
   isImportant?: Prisma.SortOrder
   revisionsCompleted?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  solvedExperience?: Prisma.SortOrderInput | Prisma.SortOrder
+  priorityScore?: Prisma.SortOrder
+  revisionCount?: Prisma.SortOrder
+  topPriority?: Prisma.SortOrder
+  topPriorityAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  topPrioritySequence?: Prisma.SortOrderInput | Prisma.SortOrder
+  noMoreRevision?: Prisma.SortOrder
+  lastQueuedAt?: Prisma.SortOrder
+  queueSequence?: Prisma.SortOrder
+  lastRevisedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  revisionSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  revisionStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  revisionLockExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -272,6 +435,7 @@ export type QuestionOrderByWithRelationInput = {
 
 export type QuestionWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  revisionSessionId?: string
   AND?: Prisma.QuestionWhereInput | Prisma.QuestionWhereInput[]
   OR?: Prisma.QuestionWhereInput[]
   NOT?: Prisma.QuestionWhereInput | Prisma.QuestionWhereInput[]
@@ -285,12 +449,24 @@ export type QuestionWhereUniqueInput = Prisma.AtLeast<{
   isImportant?: Prisma.BoolFilter<"Question"> | boolean
   revisionsCompleted?: Prisma.BoolFilter<"Question"> | boolean
   userId?: Prisma.StringFilter<"Question"> | string
+  solvedExperience?: Prisma.StringNullableFilter<"Question"> | string | null
+  priorityScore?: Prisma.IntFilter<"Question"> | number
+  revisionCount?: Prisma.IntFilter<"Question"> | number
+  topPriority?: Prisma.BoolFilter<"Question"> | boolean
+  topPriorityAt?: Prisma.DateTimeNullableFilter<"Question"> | Date | string | null
+  topPrioritySequence?: Prisma.IntNullableFilter<"Question"> | number | null
+  noMoreRevision?: Prisma.BoolFilter<"Question"> | boolean
+  lastQueuedAt?: Prisma.DateTimeFilter<"Question"> | Date | string
+  queueSequence?: Prisma.IntFilter<"Question"> | number
+  lastRevisedAt?: Prisma.DateTimeNullableFilter<"Question"> | Date | string | null
+  revisionStartedAt?: Prisma.DateTimeNullableFilter<"Question"> | Date | string | null
+  revisionLockExpiresAt?: Prisma.DateTimeNullableFilter<"Question"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Question"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Question"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   revisions?: Prisma.RevisionListRelationFilter
   tags?: Prisma.QuestionTagListRelationFilter
-}, "id">
+}, "id" | "revisionSessionId">
 
 export type QuestionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -304,11 +480,26 @@ export type QuestionOrderByWithAggregationInput = {
   isImportant?: Prisma.SortOrder
   revisionsCompleted?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  solvedExperience?: Prisma.SortOrderInput | Prisma.SortOrder
+  priorityScore?: Prisma.SortOrder
+  revisionCount?: Prisma.SortOrder
+  topPriority?: Prisma.SortOrder
+  topPriorityAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  topPrioritySequence?: Prisma.SortOrderInput | Prisma.SortOrder
+  noMoreRevision?: Prisma.SortOrder
+  lastQueuedAt?: Prisma.SortOrder
+  queueSequence?: Prisma.SortOrder
+  lastRevisedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  revisionSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  revisionStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  revisionLockExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.QuestionCountOrderByAggregateInput
+  _avg?: Prisma.QuestionAvgOrderByAggregateInput
   _max?: Prisma.QuestionMaxOrderByAggregateInput
   _min?: Prisma.QuestionMinOrderByAggregateInput
+  _sum?: Prisma.QuestionSumOrderByAggregateInput
 }
 
 export type QuestionScalarWhereWithAggregatesInput = {
@@ -326,6 +517,19 @@ export type QuestionScalarWhereWithAggregatesInput = {
   isImportant?: Prisma.BoolWithAggregatesFilter<"Question"> | boolean
   revisionsCompleted?: Prisma.BoolWithAggregatesFilter<"Question"> | boolean
   userId?: Prisma.StringWithAggregatesFilter<"Question"> | string
+  solvedExperience?: Prisma.StringNullableWithAggregatesFilter<"Question"> | string | null
+  priorityScore?: Prisma.IntWithAggregatesFilter<"Question"> | number
+  revisionCount?: Prisma.IntWithAggregatesFilter<"Question"> | number
+  topPriority?: Prisma.BoolWithAggregatesFilter<"Question"> | boolean
+  topPriorityAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Question"> | Date | string | null
+  topPrioritySequence?: Prisma.IntNullableWithAggregatesFilter<"Question"> | number | null
+  noMoreRevision?: Prisma.BoolWithAggregatesFilter<"Question"> | boolean
+  lastQueuedAt?: Prisma.DateTimeWithAggregatesFilter<"Question"> | Date | string
+  queueSequence?: Prisma.IntWithAggregatesFilter<"Question"> | number
+  lastRevisedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Question"> | Date | string | null
+  revisionSessionId?: Prisma.StringNullableWithAggregatesFilter<"Question"> | string | null
+  revisionStartedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Question"> | Date | string | null
+  revisionLockExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Question"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Question"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Question"> | Date | string
 }
@@ -341,6 +545,19 @@ export type QuestionCreateInput = {
   solvedRemark?: string | null
   isImportant?: boolean
   revisionsCompleted?: boolean
+  solvedExperience?: string | null
+  priorityScore?: number
+  revisionCount?: number
+  topPriority?: boolean
+  topPriorityAt?: Date | string | null
+  topPrioritySequence?: number | null
+  noMoreRevision?: boolean
+  lastQueuedAt?: Date | string
+  queueSequence?: number
+  lastRevisedAt?: Date | string | null
+  revisionSessionId?: string | null
+  revisionStartedAt?: Date | string | null
+  revisionLockExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutQuestionsInput
@@ -360,6 +577,19 @@ export type QuestionUncheckedCreateInput = {
   isImportant?: boolean
   revisionsCompleted?: boolean
   userId: string
+  solvedExperience?: string | null
+  priorityScore?: number
+  revisionCount?: number
+  topPriority?: boolean
+  topPriorityAt?: Date | string | null
+  topPrioritySequence?: number | null
+  noMoreRevision?: boolean
+  lastQueuedAt?: Date | string
+  queueSequence?: number
+  lastRevisedAt?: Date | string | null
+  revisionSessionId?: string | null
+  revisionStartedAt?: Date | string | null
+  revisionLockExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   revisions?: Prisma.RevisionUncheckedCreateNestedManyWithoutQuestionInput
@@ -377,6 +607,19 @@ export type QuestionUpdateInput = {
   solvedRemark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isImportant?: Prisma.BoolFieldUpdateOperationsInput | boolean
   revisionsCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  solvedExperience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priorityScore?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
+  topPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  topPriorityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topPrioritySequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  noMoreRevision?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastQueuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRevisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionLockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
@@ -396,6 +639,19 @@ export type QuestionUncheckedUpdateInput = {
   isImportant?: Prisma.BoolFieldUpdateOperationsInput | boolean
   revisionsCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  solvedExperience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priorityScore?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
+  topPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  topPriorityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topPrioritySequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  noMoreRevision?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastQueuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRevisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionLockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revisions?: Prisma.RevisionUncheckedUpdateManyWithoutQuestionNestedInput
@@ -414,6 +670,19 @@ export type QuestionCreateManyInput = {
   isImportant?: boolean
   revisionsCompleted?: boolean
   userId: string
+  solvedExperience?: string | null
+  priorityScore?: number
+  revisionCount?: number
+  topPriority?: boolean
+  topPriorityAt?: Date | string | null
+  topPrioritySequence?: number | null
+  noMoreRevision?: boolean
+  lastQueuedAt?: Date | string
+  queueSequence?: number
+  lastRevisedAt?: Date | string | null
+  revisionSessionId?: string | null
+  revisionStartedAt?: Date | string | null
+  revisionLockExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -429,6 +698,19 @@ export type QuestionUpdateManyMutationInput = {
   solvedRemark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isImportant?: Prisma.BoolFieldUpdateOperationsInput | boolean
   revisionsCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  solvedExperience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priorityScore?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
+  topPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  topPriorityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topPrioritySequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  noMoreRevision?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastQueuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRevisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionLockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -445,6 +727,19 @@ export type QuestionUncheckedUpdateManyInput = {
   isImportant?: Prisma.BoolFieldUpdateOperationsInput | boolean
   revisionsCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  solvedExperience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priorityScore?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
+  topPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  topPriorityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topPrioritySequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  noMoreRevision?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastQueuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRevisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionLockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -471,8 +766,28 @@ export type QuestionCountOrderByAggregateInput = {
   isImportant?: Prisma.SortOrder
   revisionsCompleted?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  solvedExperience?: Prisma.SortOrder
+  priorityScore?: Prisma.SortOrder
+  revisionCount?: Prisma.SortOrder
+  topPriority?: Prisma.SortOrder
+  topPriorityAt?: Prisma.SortOrder
+  topPrioritySequence?: Prisma.SortOrder
+  noMoreRevision?: Prisma.SortOrder
+  lastQueuedAt?: Prisma.SortOrder
+  queueSequence?: Prisma.SortOrder
+  lastRevisedAt?: Prisma.SortOrder
+  revisionSessionId?: Prisma.SortOrder
+  revisionStartedAt?: Prisma.SortOrder
+  revisionLockExpiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type QuestionAvgOrderByAggregateInput = {
+  priorityScore?: Prisma.SortOrder
+  revisionCount?: Prisma.SortOrder
+  topPrioritySequence?: Prisma.SortOrder
+  queueSequence?: Prisma.SortOrder
 }
 
 export type QuestionMaxOrderByAggregateInput = {
@@ -487,6 +802,19 @@ export type QuestionMaxOrderByAggregateInput = {
   isImportant?: Prisma.SortOrder
   revisionsCompleted?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  solvedExperience?: Prisma.SortOrder
+  priorityScore?: Prisma.SortOrder
+  revisionCount?: Prisma.SortOrder
+  topPriority?: Prisma.SortOrder
+  topPriorityAt?: Prisma.SortOrder
+  topPrioritySequence?: Prisma.SortOrder
+  noMoreRevision?: Prisma.SortOrder
+  lastQueuedAt?: Prisma.SortOrder
+  queueSequence?: Prisma.SortOrder
+  lastRevisedAt?: Prisma.SortOrder
+  revisionSessionId?: Prisma.SortOrder
+  revisionStartedAt?: Prisma.SortOrder
+  revisionLockExpiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -503,8 +831,28 @@ export type QuestionMinOrderByAggregateInput = {
   isImportant?: Prisma.SortOrder
   revisionsCompleted?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  solvedExperience?: Prisma.SortOrder
+  priorityScore?: Prisma.SortOrder
+  revisionCount?: Prisma.SortOrder
+  topPriority?: Prisma.SortOrder
+  topPriorityAt?: Prisma.SortOrder
+  topPrioritySequence?: Prisma.SortOrder
+  noMoreRevision?: Prisma.SortOrder
+  lastQueuedAt?: Prisma.SortOrder
+  queueSequence?: Prisma.SortOrder
+  lastRevisedAt?: Prisma.SortOrder
+  revisionSessionId?: Prisma.SortOrder
+  revisionStartedAt?: Prisma.SortOrder
+  revisionLockExpiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type QuestionSumOrderByAggregateInput = {
+  priorityScore?: Prisma.SortOrder
+  revisionCount?: Prisma.SortOrder
+  topPrioritySequence?: Prisma.SortOrder
+  queueSequence?: Prisma.SortOrder
 }
 
 export type QuestionScalarRelationFilter = {
@@ -554,6 +902,22 @@ export type QuestionUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.QuestionScalarWhereInput | Prisma.QuestionScalarWhereInput[]
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type QuestionCreateNestedOneWithoutRevisionsInput = {
   create?: Prisma.XOR<Prisma.QuestionCreateWithoutRevisionsInput, Prisma.QuestionUncheckedCreateWithoutRevisionsInput>
   connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutRevisionsInput
@@ -593,6 +957,19 @@ export type QuestionCreateWithoutUserInput = {
   solvedRemark?: string | null
   isImportant?: boolean
   revisionsCompleted?: boolean
+  solvedExperience?: string | null
+  priorityScore?: number
+  revisionCount?: number
+  topPriority?: boolean
+  topPriorityAt?: Date | string | null
+  topPrioritySequence?: number | null
+  noMoreRevision?: boolean
+  lastQueuedAt?: Date | string
+  queueSequence?: number
+  lastRevisedAt?: Date | string | null
+  revisionSessionId?: string | null
+  revisionStartedAt?: Date | string | null
+  revisionLockExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   revisions?: Prisma.RevisionCreateNestedManyWithoutQuestionInput
@@ -610,6 +987,19 @@ export type QuestionUncheckedCreateWithoutUserInput = {
   solvedRemark?: string | null
   isImportant?: boolean
   revisionsCompleted?: boolean
+  solvedExperience?: string | null
+  priorityScore?: number
+  revisionCount?: number
+  topPriority?: boolean
+  topPriorityAt?: Date | string | null
+  topPrioritySequence?: number | null
+  noMoreRevision?: boolean
+  lastQueuedAt?: Date | string
+  queueSequence?: number
+  lastRevisedAt?: Date | string | null
+  revisionSessionId?: string | null
+  revisionStartedAt?: Date | string | null
+  revisionLockExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   revisions?: Prisma.RevisionUncheckedCreateNestedManyWithoutQuestionInput
@@ -657,6 +1047,19 @@ export type QuestionScalarWhereInput = {
   isImportant?: Prisma.BoolFilter<"Question"> | boolean
   revisionsCompleted?: Prisma.BoolFilter<"Question"> | boolean
   userId?: Prisma.StringFilter<"Question"> | string
+  solvedExperience?: Prisma.StringNullableFilter<"Question"> | string | null
+  priorityScore?: Prisma.IntFilter<"Question"> | number
+  revisionCount?: Prisma.IntFilter<"Question"> | number
+  topPriority?: Prisma.BoolFilter<"Question"> | boolean
+  topPriorityAt?: Prisma.DateTimeNullableFilter<"Question"> | Date | string | null
+  topPrioritySequence?: Prisma.IntNullableFilter<"Question"> | number | null
+  noMoreRevision?: Prisma.BoolFilter<"Question"> | boolean
+  lastQueuedAt?: Prisma.DateTimeFilter<"Question"> | Date | string
+  queueSequence?: Prisma.IntFilter<"Question"> | number
+  lastRevisedAt?: Prisma.DateTimeNullableFilter<"Question"> | Date | string | null
+  revisionSessionId?: Prisma.StringNullableFilter<"Question"> | string | null
+  revisionStartedAt?: Prisma.DateTimeNullableFilter<"Question"> | Date | string | null
+  revisionLockExpiresAt?: Prisma.DateTimeNullableFilter<"Question"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Question"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Question"> | Date | string
 }
@@ -672,6 +1075,19 @@ export type QuestionCreateWithoutRevisionsInput = {
   solvedRemark?: string | null
   isImportant?: boolean
   revisionsCompleted?: boolean
+  solvedExperience?: string | null
+  priorityScore?: number
+  revisionCount?: number
+  topPriority?: boolean
+  topPriorityAt?: Date | string | null
+  topPrioritySequence?: number | null
+  noMoreRevision?: boolean
+  lastQueuedAt?: Date | string
+  queueSequence?: number
+  lastRevisedAt?: Date | string | null
+  revisionSessionId?: string | null
+  revisionStartedAt?: Date | string | null
+  revisionLockExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutQuestionsInput
@@ -690,6 +1106,19 @@ export type QuestionUncheckedCreateWithoutRevisionsInput = {
   isImportant?: boolean
   revisionsCompleted?: boolean
   userId: string
+  solvedExperience?: string | null
+  priorityScore?: number
+  revisionCount?: number
+  topPriority?: boolean
+  topPriorityAt?: Date | string | null
+  topPrioritySequence?: number | null
+  noMoreRevision?: boolean
+  lastQueuedAt?: Date | string
+  queueSequence?: number
+  lastRevisedAt?: Date | string | null
+  revisionSessionId?: string | null
+  revisionStartedAt?: Date | string | null
+  revisionLockExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tags?: Prisma.QuestionTagUncheckedCreateNestedManyWithoutQuestionInput
@@ -722,6 +1151,19 @@ export type QuestionUpdateWithoutRevisionsInput = {
   solvedRemark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isImportant?: Prisma.BoolFieldUpdateOperationsInput | boolean
   revisionsCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  solvedExperience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priorityScore?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
+  topPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  topPriorityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topPrioritySequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  noMoreRevision?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastQueuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRevisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionLockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
@@ -740,6 +1182,19 @@ export type QuestionUncheckedUpdateWithoutRevisionsInput = {
   isImportant?: Prisma.BoolFieldUpdateOperationsInput | boolean
   revisionsCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  solvedExperience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priorityScore?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
+  topPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  topPriorityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topPrioritySequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  noMoreRevision?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastQueuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRevisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionLockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.QuestionTagUncheckedUpdateManyWithoutQuestionNestedInput
@@ -756,6 +1211,19 @@ export type QuestionCreateWithoutTagsInput = {
   solvedRemark?: string | null
   isImportant?: boolean
   revisionsCompleted?: boolean
+  solvedExperience?: string | null
+  priorityScore?: number
+  revisionCount?: number
+  topPriority?: boolean
+  topPriorityAt?: Date | string | null
+  topPrioritySequence?: number | null
+  noMoreRevision?: boolean
+  lastQueuedAt?: Date | string
+  queueSequence?: number
+  lastRevisedAt?: Date | string | null
+  revisionSessionId?: string | null
+  revisionStartedAt?: Date | string | null
+  revisionLockExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutQuestionsInput
@@ -774,6 +1242,19 @@ export type QuestionUncheckedCreateWithoutTagsInput = {
   isImportant?: boolean
   revisionsCompleted?: boolean
   userId: string
+  solvedExperience?: string | null
+  priorityScore?: number
+  revisionCount?: number
+  topPriority?: boolean
+  topPriorityAt?: Date | string | null
+  topPrioritySequence?: number | null
+  noMoreRevision?: boolean
+  lastQueuedAt?: Date | string
+  queueSequence?: number
+  lastRevisedAt?: Date | string | null
+  revisionSessionId?: string | null
+  revisionStartedAt?: Date | string | null
+  revisionLockExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   revisions?: Prisma.RevisionUncheckedCreateNestedManyWithoutQuestionInput
@@ -806,6 +1287,19 @@ export type QuestionUpdateWithoutTagsInput = {
   solvedRemark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isImportant?: Prisma.BoolFieldUpdateOperationsInput | boolean
   revisionsCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  solvedExperience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priorityScore?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
+  topPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  topPriorityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topPrioritySequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  noMoreRevision?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastQueuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRevisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionLockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
@@ -824,6 +1318,19 @@ export type QuestionUncheckedUpdateWithoutTagsInput = {
   isImportant?: Prisma.BoolFieldUpdateOperationsInput | boolean
   revisionsCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  solvedExperience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priorityScore?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
+  topPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  topPriorityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topPrioritySequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  noMoreRevision?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastQueuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRevisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionLockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revisions?: Prisma.RevisionUncheckedUpdateManyWithoutQuestionNestedInput
@@ -840,6 +1347,19 @@ export type QuestionCreateManyUserInput = {
   solvedRemark?: string | null
   isImportant?: boolean
   revisionsCompleted?: boolean
+  solvedExperience?: string | null
+  priorityScore?: number
+  revisionCount?: number
+  topPriority?: boolean
+  topPriorityAt?: Date | string | null
+  topPrioritySequence?: number | null
+  noMoreRevision?: boolean
+  lastQueuedAt?: Date | string
+  queueSequence?: number
+  lastRevisedAt?: Date | string | null
+  revisionSessionId?: string | null
+  revisionStartedAt?: Date | string | null
+  revisionLockExpiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -855,6 +1375,19 @@ export type QuestionUpdateWithoutUserInput = {
   solvedRemark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isImportant?: Prisma.BoolFieldUpdateOperationsInput | boolean
   revisionsCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  solvedExperience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priorityScore?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
+  topPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  topPriorityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topPrioritySequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  noMoreRevision?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastQueuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRevisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionLockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revisions?: Prisma.RevisionUpdateManyWithoutQuestionNestedInput
@@ -872,6 +1405,19 @@ export type QuestionUncheckedUpdateWithoutUserInput = {
   solvedRemark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isImportant?: Prisma.BoolFieldUpdateOperationsInput | boolean
   revisionsCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  solvedExperience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priorityScore?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
+  topPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  topPriorityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topPrioritySequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  noMoreRevision?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastQueuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRevisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionLockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revisions?: Prisma.RevisionUncheckedUpdateManyWithoutQuestionNestedInput
@@ -889,6 +1435,19 @@ export type QuestionUncheckedUpdateManyWithoutUserInput = {
   solvedRemark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isImportant?: Prisma.BoolFieldUpdateOperationsInput | boolean
   revisionsCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  solvedExperience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priorityScore?: Prisma.IntFieldUpdateOperationsInput | number
+  revisionCount?: Prisma.IntFieldUpdateOperationsInput | number
+  topPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  topPriorityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topPrioritySequence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  noMoreRevision?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastQueuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  lastRevisedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionLockExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -945,6 +1504,19 @@ export type QuestionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   isImportant?: boolean
   revisionsCompleted?: boolean
   userId?: boolean
+  solvedExperience?: boolean
+  priorityScore?: boolean
+  revisionCount?: boolean
+  topPriority?: boolean
+  topPriorityAt?: boolean
+  topPrioritySequence?: boolean
+  noMoreRevision?: boolean
+  lastQueuedAt?: boolean
+  queueSequence?: boolean
+  lastRevisedAt?: boolean
+  revisionSessionId?: boolean
+  revisionStartedAt?: boolean
+  revisionLockExpiresAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -965,6 +1537,19 @@ export type QuestionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   isImportant?: boolean
   revisionsCompleted?: boolean
   userId?: boolean
+  solvedExperience?: boolean
+  priorityScore?: boolean
+  revisionCount?: boolean
+  topPriority?: boolean
+  topPriorityAt?: boolean
+  topPrioritySequence?: boolean
+  noMoreRevision?: boolean
+  lastQueuedAt?: boolean
+  queueSequence?: boolean
+  lastRevisedAt?: boolean
+  revisionSessionId?: boolean
+  revisionStartedAt?: boolean
+  revisionLockExpiresAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -982,6 +1567,19 @@ export type QuestionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   isImportant?: boolean
   revisionsCompleted?: boolean
   userId?: boolean
+  solvedExperience?: boolean
+  priorityScore?: boolean
+  revisionCount?: boolean
+  topPriority?: boolean
+  topPriorityAt?: boolean
+  topPrioritySequence?: boolean
+  noMoreRevision?: boolean
+  lastQueuedAt?: boolean
+  queueSequence?: boolean
+  lastRevisedAt?: boolean
+  revisionSessionId?: boolean
+  revisionStartedAt?: boolean
+  revisionLockExpiresAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -999,11 +1597,24 @@ export type QuestionSelectScalar = {
   isImportant?: boolean
   revisionsCompleted?: boolean
   userId?: boolean
+  solvedExperience?: boolean
+  priorityScore?: boolean
+  revisionCount?: boolean
+  topPriority?: boolean
+  topPriorityAt?: boolean
+  topPrioritySequence?: boolean
+  noMoreRevision?: boolean
+  lastQueuedAt?: boolean
+  queueSequence?: boolean
+  lastRevisedAt?: boolean
+  revisionSessionId?: boolean
+  revisionStartedAt?: boolean
+  revisionLockExpiresAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type QuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "url" | "platform" | "difficulty" | "userDifficulty" | "remark" | "solvedRemark" | "isImportant" | "revisionsCompleted" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["question"]>
+export type QuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "url" | "platform" | "difficulty" | "userDifficulty" | "remark" | "solvedRemark" | "isImportant" | "revisionsCompleted" | "userId" | "solvedExperience" | "priorityScore" | "revisionCount" | "topPriority" | "topPriorityAt" | "topPrioritySequence" | "noMoreRevision" | "lastQueuedAt" | "queueSequence" | "lastRevisedAt" | "revisionSessionId" | "revisionStartedAt" | "revisionLockExpiresAt" | "createdAt" | "updatedAt", ExtArgs["result"]["question"]>
 export type QuestionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   revisions?: boolean | Prisma.Question$revisionsArgs<ExtArgs>
@@ -1036,6 +1647,19 @@ export type $QuestionPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     isImportant: boolean
     revisionsCompleted: boolean
     userId: string
+    solvedExperience: string | null
+    priorityScore: number
+    revisionCount: number
+    topPriority: boolean
+    topPriorityAt: Date | null
+    topPrioritySequence: number | null
+    noMoreRevision: boolean
+    lastQueuedAt: Date
+    queueSequence: number
+    lastRevisedAt: Date | null
+    revisionSessionId: string | null
+    revisionStartedAt: Date | null
+    revisionLockExpiresAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["question"]>
@@ -1475,6 +2099,19 @@ export interface QuestionFieldRefs {
   readonly isImportant: Prisma.FieldRef<"Question", 'Boolean'>
   readonly revisionsCompleted: Prisma.FieldRef<"Question", 'Boolean'>
   readonly userId: Prisma.FieldRef<"Question", 'String'>
+  readonly solvedExperience: Prisma.FieldRef<"Question", 'String'>
+  readonly priorityScore: Prisma.FieldRef<"Question", 'Int'>
+  readonly revisionCount: Prisma.FieldRef<"Question", 'Int'>
+  readonly topPriority: Prisma.FieldRef<"Question", 'Boolean'>
+  readonly topPriorityAt: Prisma.FieldRef<"Question", 'DateTime'>
+  readonly topPrioritySequence: Prisma.FieldRef<"Question", 'Int'>
+  readonly noMoreRevision: Prisma.FieldRef<"Question", 'Boolean'>
+  readonly lastQueuedAt: Prisma.FieldRef<"Question", 'DateTime'>
+  readonly queueSequence: Prisma.FieldRef<"Question", 'Int'>
+  readonly lastRevisedAt: Prisma.FieldRef<"Question", 'DateTime'>
+  readonly revisionSessionId: Prisma.FieldRef<"Question", 'String'>
+  readonly revisionStartedAt: Prisma.FieldRef<"Question", 'DateTime'>
+  readonly revisionLockExpiresAt: Prisma.FieldRef<"Question", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Question", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Question", 'DateTime'>
 }

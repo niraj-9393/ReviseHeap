@@ -403,6 +403,10 @@ export const ModelName = {
   Verification: 'Verification',
   Question: 'Question',
   Revision: 'Revision',
+  RevisionQueueState: 'RevisionQueueState',
+  CyclePattern: 'CyclePattern',
+  RevisionCycle: 'RevisionCycle',
+  CyclePatternProgress: 'CyclePatternProgress',
   Tag: 'Tag',
   QuestionTag: 'QuestionTag',
   MigrateQuestions: 'MigrateQuestions'
@@ -421,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "question" | "revision" | "tag" | "questionTag" | "migrateQuestions"
+    modelProps: "user" | "session" | "account" | "verification" | "question" | "revision" | "revisionQueueState" | "cyclePattern" | "revisionCycle" | "cyclePatternProgress" | "tag" | "questionTag" | "migrateQuestions"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -869,6 +873,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    RevisionQueueState: {
+      payload: Prisma.$RevisionQueueStatePayload<ExtArgs>
+      fields: Prisma.RevisionQueueStateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RevisionQueueStateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionQueueStatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RevisionQueueStateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionQueueStatePayload>
+        }
+        findFirst: {
+          args: Prisma.RevisionQueueStateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionQueueStatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RevisionQueueStateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionQueueStatePayload>
+        }
+        findMany: {
+          args: Prisma.RevisionQueueStateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionQueueStatePayload>[]
+        }
+        create: {
+          args: Prisma.RevisionQueueStateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionQueueStatePayload>
+        }
+        createMany: {
+          args: Prisma.RevisionQueueStateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RevisionQueueStateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionQueueStatePayload>[]
+        }
+        delete: {
+          args: Prisma.RevisionQueueStateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionQueueStatePayload>
+        }
+        update: {
+          args: Prisma.RevisionQueueStateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionQueueStatePayload>
+        }
+        deleteMany: {
+          args: Prisma.RevisionQueueStateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RevisionQueueStateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RevisionQueueStateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionQueueStatePayload>[]
+        }
+        upsert: {
+          args: Prisma.RevisionQueueStateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionQueueStatePayload>
+        }
+        aggregate: {
+          args: Prisma.RevisionQueueStateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRevisionQueueState>
+        }
+        groupBy: {
+          args: Prisma.RevisionQueueStateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RevisionQueueStateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RevisionQueueStateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RevisionQueueStateCountAggregateOutputType> | number
+        }
+      }
+    }
+    CyclePattern: {
+      payload: Prisma.$CyclePatternPayload<ExtArgs>
+      fields: Prisma.CyclePatternFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CyclePatternFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CyclePatternFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternPayload>
+        }
+        findFirst: {
+          args: Prisma.CyclePatternFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CyclePatternFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternPayload>
+        }
+        findMany: {
+          args: Prisma.CyclePatternFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternPayload>[]
+        }
+        create: {
+          args: Prisma.CyclePatternCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternPayload>
+        }
+        createMany: {
+          args: Prisma.CyclePatternCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CyclePatternCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternPayload>[]
+        }
+        delete: {
+          args: Prisma.CyclePatternDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternPayload>
+        }
+        update: {
+          args: Prisma.CyclePatternUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternPayload>
+        }
+        deleteMany: {
+          args: Prisma.CyclePatternDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CyclePatternUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CyclePatternUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternPayload>[]
+        }
+        upsert: {
+          args: Prisma.CyclePatternUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternPayload>
+        }
+        aggregate: {
+          args: Prisma.CyclePatternAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCyclePattern>
+        }
+        groupBy: {
+          args: Prisma.CyclePatternGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CyclePatternGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CyclePatternCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CyclePatternCountAggregateOutputType> | number
+        }
+      }
+    }
+    RevisionCycle: {
+      payload: Prisma.$RevisionCyclePayload<ExtArgs>
+      fields: Prisma.RevisionCycleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RevisionCycleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionCyclePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RevisionCycleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionCyclePayload>
+        }
+        findFirst: {
+          args: Prisma.RevisionCycleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionCyclePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RevisionCycleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionCyclePayload>
+        }
+        findMany: {
+          args: Prisma.RevisionCycleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionCyclePayload>[]
+        }
+        create: {
+          args: Prisma.RevisionCycleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionCyclePayload>
+        }
+        createMany: {
+          args: Prisma.RevisionCycleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RevisionCycleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionCyclePayload>[]
+        }
+        delete: {
+          args: Prisma.RevisionCycleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionCyclePayload>
+        }
+        update: {
+          args: Prisma.RevisionCycleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionCyclePayload>
+        }
+        deleteMany: {
+          args: Prisma.RevisionCycleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RevisionCycleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RevisionCycleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionCyclePayload>[]
+        }
+        upsert: {
+          args: Prisma.RevisionCycleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RevisionCyclePayload>
+        }
+        aggregate: {
+          args: Prisma.RevisionCycleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRevisionCycle>
+        }
+        groupBy: {
+          args: Prisma.RevisionCycleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RevisionCycleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RevisionCycleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RevisionCycleCountAggregateOutputType> | number
+        }
+      }
+    }
+    CyclePatternProgress: {
+      payload: Prisma.$CyclePatternProgressPayload<ExtArgs>
+      fields: Prisma.CyclePatternProgressFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CyclePatternProgressFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternProgressPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CyclePatternProgressFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternProgressPayload>
+        }
+        findFirst: {
+          args: Prisma.CyclePatternProgressFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternProgressPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CyclePatternProgressFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternProgressPayload>
+        }
+        findMany: {
+          args: Prisma.CyclePatternProgressFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternProgressPayload>[]
+        }
+        create: {
+          args: Prisma.CyclePatternProgressCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternProgressPayload>
+        }
+        createMany: {
+          args: Prisma.CyclePatternProgressCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CyclePatternProgressCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternProgressPayload>[]
+        }
+        delete: {
+          args: Prisma.CyclePatternProgressDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternProgressPayload>
+        }
+        update: {
+          args: Prisma.CyclePatternProgressUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternProgressPayload>
+        }
+        deleteMany: {
+          args: Prisma.CyclePatternProgressDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CyclePatternProgressUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CyclePatternProgressUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternProgressPayload>[]
+        }
+        upsert: {
+          args: Prisma.CyclePatternProgressUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CyclePatternProgressPayload>
+        }
+        aggregate: {
+          args: Prisma.CyclePatternProgressAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCyclePatternProgress>
+        }
+        groupBy: {
+          args: Prisma.CyclePatternProgressGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CyclePatternProgressGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CyclePatternProgressCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CyclePatternProgressCountAggregateOutputType> | number
+        }
+      }
+    }
     Tag: {
       payload: Prisma.$TagPayload<ExtArgs>
       fields: Prisma.TagFieldRefs
@@ -1203,6 +1503,19 @@ export const QuestionScalarFieldEnum = {
   isImportant: 'isImportant',
   revisionsCompleted: 'revisionsCompleted',
   userId: 'userId',
+  solvedExperience: 'solvedExperience',
+  priorityScore: 'priorityScore',
+  revisionCount: 'revisionCount',
+  topPriority: 'topPriority',
+  topPriorityAt: 'topPriorityAt',
+  topPrioritySequence: 'topPrioritySequence',
+  noMoreRevision: 'noMoreRevision',
+  lastQueuedAt: 'lastQueuedAt',
+  queueSequence: 'queueSequence',
+  lastRevisedAt: 'lastRevisedAt',
+  revisionSessionId: 'revisionSessionId',
+  revisionStartedAt: 'revisionStartedAt',
+  revisionLockExpiresAt: 'revisionLockExpiresAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1215,10 +1528,69 @@ export const RevisionScalarFieldEnum = {
   questionId: 'questionId',
   revisionCount: 'revisionCount',
   revisionRemark: 'revisionRemark',
+  reviewType: 'reviewType',
+  reviewScore: 'reviewScore',
+  reviewManagementPoint: 'reviewManagementPoint',
+  resultingPriorityScore: 'resultingPriorityScore',
   revisitedAt: 'revisitedAt'
 } as const
 
 export type RevisionScalarFieldEnum = (typeof RevisionScalarFieldEnum)[keyof typeof RevisionScalarFieldEnum]
+
+
+export const RevisionQueueStateScalarFieldEnum = {
+  userId: 'userId',
+  highPrioritySelectionsRemain: 'highPrioritySelectionsRemain',
+  lowPrioritySelectionsRemain: 'lowPrioritySelectionsRemain',
+  nextQueueSequence: 'nextQueueSequence',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RevisionQueueStateScalarFieldEnum = (typeof RevisionQueueStateScalarFieldEnum)[keyof typeof RevisionQueueStateScalarFieldEnum]
+
+
+export const CyclePatternScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  nameKey: 'nameKey',
+  description: 'description',
+  position: 'position',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CyclePatternScalarFieldEnum = (typeof CyclePatternScalarFieldEnum)[keyof typeof CyclePatternScalarFieldEnum]
+
+
+export const RevisionCycleScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  currentUserId: 'currentUserId',
+  cycleNumber: 'cycleNumber',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type RevisionCycleScalarFieldEnum = (typeof RevisionCycleScalarFieldEnum)[keyof typeof RevisionCycleScalarFieldEnum]
+
+
+export const CyclePatternProgressScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  cycleId: 'cycleId',
+  patternId: 'patternId',
+  patternName: 'patternName',
+  isCompleted: 'isCompleted',
+  isExcluded: 'isExcluded',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CyclePatternProgressScalarFieldEnum = (typeof CyclePatternProgressScalarFieldEnum)[keyof typeof CyclePatternProgressScalarFieldEnum]
 
 
 export const TagScalarFieldEnum = {
@@ -1332,14 +1704,14 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-
+    
 
 
 /**
@@ -1533,6 +1905,10 @@ export type GlobalOmitConfig = {
   verification?: Prisma.VerificationOmit
   question?: Prisma.QuestionOmit
   revision?: Prisma.RevisionOmit
+  revisionQueueState?: Prisma.RevisionQueueStateOmit
+  cyclePattern?: Prisma.CyclePatternOmit
+  revisionCycle?: Prisma.RevisionCycleOmit
+  cyclePatternProgress?: Prisma.CyclePatternProgressOmit
   tag?: Prisma.TagOmit
   questionTag?: Prisma.QuestionTagOmit
   migrateQuestions?: Prisma.MigrateQuestionsOmit

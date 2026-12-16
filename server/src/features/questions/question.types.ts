@@ -16,4 +16,5 @@ export const createQuestionSchema = z.object({
   remark: z.string().optional(),
 
   solvedRemark: z.string().optional(),
+  solvedExperience: z.string().optional(),
 });
