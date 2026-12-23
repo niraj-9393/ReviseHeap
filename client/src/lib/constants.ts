@@ -5,3 +5,4 @@ const defaultBackendUrl = import.meta.env.DEV
 export const backendUrl = (
   import.meta.env.VITE_API_URL || defaultBackendUrl
 ).replace(/\/+$/, "");
+console.log(backendUrl);
