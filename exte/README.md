@@ -14,6 +14,8 @@ Open your browser and load the appropriate development build. For example, if yo
 
 You can start editing the popup by modifying `popup.tsx`. It should auto-update as you make changes. To add an options page, simply add a `options.tsx` file to the root of the project, with a react component default exported. Likewise to add a content page, add a `content.ts` file to the root of the project, importing some module and do some logic, then reload the extension on your browser.
 
+The extension reads problem details from LeetCode and GeeksforGeeks problem pages. Open the extension popup while viewing a problem to save it; on another tab, the popup offers links to either platform.
+
 For further guidance, [visit our Documentation](https://docs.plasmo.com/)
 
 ## Making production build

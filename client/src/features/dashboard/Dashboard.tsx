@@ -52,7 +52,7 @@ type SortOrder = "newest" | "oldest" | "most-revised" | "least-revised";
 type ReviewOption = { id: string; label: string };
 type ReviewOptions = { solve: ReviewOption[]; revision: ReviewOption[] };
 
-const API_URL = "http://localhost:5000/api/question";
+const API_URL = `${backendUrl}/api/question`;
 
 const Dashboard = () => {
   const navigate = useNavigate();

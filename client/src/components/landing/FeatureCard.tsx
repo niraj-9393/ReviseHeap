@@ -2,29 +2,29 @@ import type { ReactNode } from "react";
 
 interface FeatureCardProps {
   icon: ReactNode;
+  label: string;
   title: string;
   description: string;
 }
 
 const FeatureCard = ({
   icon,
+  label,
   title,
   description,
 }: FeatureCardProps) => {
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-7">
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400">
+    <article className="landing-feature-card">
+      <div className="landing-feature-card-top">
+        <div className="landing-feature-icon">
         {icon}
+        </div>
+        <span>{label}</span>
       </div>
-
-      <h3 className="mt-5 text-lg font-semibold">
-        {title}
-      </h3>
-
-      <p className="mt-2 leading-7 text-zinc-400">
-        {description}
-      </p>
-    </div>
+      <h3>{title}</h3>
+      <p>{description}</p>
+      <span className="landing-feature-line" aria-hidden="true" />
+    </article>
   );
 };
 

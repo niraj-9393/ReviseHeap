@@ -1,7 +1,8 @@
 import {
-  BrainCircuit,
-  Code2,
+  FileSpreadsheet,
+  MessageSquareText,
   RotateCcw,
+  Waves,
 } from "lucide-react";
 
 import FeatureCard from "./FeatureCard";
@@ -9,47 +10,64 @@ import FeatureCard from "./FeatureCard";
 const Features = () => {
   const features = [
     {
-      icon: <Code2 />,
-      title: "Save Problems",
+      icon: <Waves />,
+      label: "01 / PRIORITY REVISION",
+      title: "Start with the problems that challenge you.",
       description:
-        "Save problems from LeetCode and GeeksforGeeks with their difficulty.",
+        "The Revision Heap uses your review feedback to surface questions that were harder to solve or harder to remember, so your next session has a clear starting point.",
     },
     {
       icon: <RotateCcw />,
-      title: "Track Revisions",
+      label: "02 / CYCLE PATTERNS",
+      title: "Build a steady pattern-by-pattern habit.",
       description:
-        "Keep track of how many times you have revised every problem.",
+        "Create your own topic or pattern cycles, mark progress as you go, and look back at completed cycles to see how your practice is adding up.",
     },
     {
-      icon: <BrainCircuit />,
-      title: "Smart Priority",
+      icon: <FileSpreadsheet />,
+      label: "03 / BRING YOUR LIST",
+      title: "Import the questions you already collected.",
       description:
-        "Know exactly which problem needs revision based on difficulty and revision history.",
+        "Bring in a PDF or Google Sheet. New questions land in a review queue first, ready for you to solve and save with the browser extension.",
+    },
+    {
+      icon: <MessageSquareText />,
+      label: "04 / YOUR REVIEW STYLE",
+      title: "Make the extension feel like yours.",
+      description:
+        "Customize the solve and revision labels shown in the browser extension, then capture useful feedback while saving problems from LeetCode and GeeksforGeeks.",
     },
   ];
 
   return (
-    <section className="relative border-t border-zinc-900 py-28">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="text-center">
-          <p className="text-sm font-medium text-indigo-400">
-            SIMPLE BUT POWERFUL
-          </p>
-
-          <h2 className="mt-3 text-4xl font-bold">
-            Your DSA revision system.
-          </h2>
+    <section className="landing-features" id="features">
+      <div className="landing-section-container">
+        <div className="landing-section-heading">
+          <span className="landing-section-kicker">A BETTER WAY TO REVISE</span>
+          <h2>Everything you need to <span>remember more.</span></h2>
+          <p>From the first save to the next review, keep your practice connected.</p>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <div className="landing-feature-grid">
           {features.map((feature) => (
             <FeatureCard
               key={feature.title}
               icon={feature.icon}
+              label={feature.label}
               title={feature.title}
               description={feature.description}
             />
           ))}
+        </div>
+
+        <div className="landing-workflow" id="how-it-works">
+          <div className="workflow-intro">
+            <span className="landing-section-kicker">MADE FOR YOUR FLOW</span>
+            <h3>Capture it. Revisit it. Keep moving.</h3>
+          </div>
+          <div className="workflow-step"><span>01</span><div><strong>Save</strong><small>Collect solved problems with the extension or import your own list.</small></div></div>
+          <div className="workflow-step"><span>02</span><div><strong>Reflect</strong><small>Record what was easy, what was tough, and what you want to remember.</small></div></div>
+          <div className="workflow-step"><span>03</span><div><strong>Return</strong><small>Use the heap and cycle tracker to make your next session count.</small></div></div>
         </div>
       </div>
     </section>

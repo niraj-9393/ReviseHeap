@@ -1,31 +1,40 @@
-import { Sparkles } from "lucide-react";
+import { ArrowDown, Sparkles } from "lucide-react";
 import AuthButtons from "../auth/AuthButtons";
 
 const Hero = () => {
   return (
-    <section className="relative mx-auto flex max-w-7xl flex-col items-center px-6 pb-24 pt-20 text-center md:pt-28">
-      <div className="mb-6 flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-4 py-2 text-sm text-indigo-300">
-        <Sparkles size={15} />
-        Never forget a solved problem again
+    <section className="landing-hero">
+      <div className="landing-hero-copy">
+        <div className="landing-eyebrow">
+          <Sparkles size={14} />
+          Your progress, remembered
+        </div>
+        <h1>
+          Keep every solution.
+          <span> Revisit what matters.</span>
+        </h1>
+        <p>
+          Turn solved problems into lasting knowledge. ReviseHeap brings your
+          toughest questions, study patterns, and review notes into one focused
+          workspace.
+        </p>
+        <div className="landing-hero-actions">
+          <AuthButtons />
+        </div>
+        <a className="landing-scroll-link" href="#features">
+          Explore the workspace <ArrowDown size={14} />
+        </a>
       </div>
-
-      <h2 className="max-w-5xl text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">
-        Solve problems.
-        <br />
-
-        <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">
-          Revise the right ones.
-        </span>
-      </h2>
-
-      <p className="mt-7 max-w-2xl text-lg leading-8 text-zinc-400">
-        Save your LeetCode and GeeksforGeeks problems,
-        track your revisions, and always know exactly
-        which problem you should revise next.
-      </p>
-
-      <div className="mt-10">
-        <AuthButtons />
+      <div className="landing-hero-aside" aria-hidden="true">
+        <span className="hero-orbit hero-orbit-one" />
+        <span className="hero-orbit hero-orbit-two" />
+        <div className="hero-aside-card">
+          <span className="hero-aside-icon"><Sparkles size={17} /></span>
+          <div>
+            <strong>Make every review count</strong>
+            <span>Build recall, one revisit at a time.</span>
+          </div>
+        </div>
       </div>
     </section>
   );

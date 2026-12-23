@@ -2,8 +2,10 @@ import type { PlasmoCSConfig } from "plasmo"
 
 export const config: PlasmoCSConfig = {
   matches: [
-    "https://leetcode.com/problems/*",
-    "https://www.geeksforgeeks.org/problems/*"
+    "https://leetcode.com/*",
+    "https://www.leetcode.com/*",
+    "https://geeksforgeeks.org/*",
+    "https://www.geeksforgeeks.org/*"
   ]
 }
 

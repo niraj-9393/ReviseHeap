@@ -1,19 +1,18 @@
 import AuthButtons from "../auth/AuthButtons";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 
 const CTA = () => {
   return (
-    <section className="relative border-t border-zinc-900 py-24 text-center">
-      <h2 className="text-4xl font-bold">
-        Stop wondering what to revise.
-      </h2>
-
-      <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-        Let ReviseDSA organize your solved problems
-        and help you remember what matters.
-      </p>
-
-      <div className="mt-8 flex justify-center">
-        <AuthButtons />
+    <section className="landing-cta" id="get-started">
+      <div className="landing-cta-card">
+        <span className="landing-cta-sparkle"><Sparkles size={17} /></span>
+        <span className="landing-section-kicker">YOUR NEXT REVIEW STARTS HERE</span>
+        <h2>Make the work you’ve done <span>stay with you.</span></h2>
+        <p>Give every solved problem a place in your learning journey.</p>
+        <div className="landing-cta-actions">
+          <AuthButtons />
+        </div>
+        <a className="landing-cta-dashboard" href="#features">See what you can do <ArrowUpRight size={14} /></a>
       </div>
     </section>
   );

@@ -22,6 +22,40 @@ import {
   DEFAULT_REVIEW_OPTIONS,
   type ReviewOptions
 } from "~features/reviews/review-options"
+import { backendUrl } from "~lib/constants"
+
+type ActiveTabView = "loading" | "unsupported" | "site" | "problem" | "error"
+
+const getPlatformFromUrl = (url: string) => {
+  try {
+    const parsedUrl = new URL(url)
+    const hostname = parsedUrl.hostname.toLowerCase()
+
+    if (hostname === "leetcode.com" || hostname === "www.leetcode.com") {
+      return "leetcode"
+    }
+
+    if (
+      hostname === "geeksforgeeks.org" ||
+      hostname === "www.geeksforgeeks.org"
+    ) {
+      return "gfg"
+    }
+  } catch (error) {
+    console.error("Could not identify the active tab URL", error)
+  }
+
+  return null
+}
+
+const isProblemPage = (url: string) => {
+  try {
+    return /^\/problems\/[^/]+(?:\/|$)/.test(new URL(url).pathname)
+  } catch (error) {
+    console.error("Could not check the active problem URL", error)
+    return false
+  }
+}
 
 export const getStyle = () => {
   const style = document.createElement("style")
@@ -66,6 +100,9 @@ function IndexPopup() {
   // --------------------------------------------------
 
   const [isProblemDataLoaded, setIsProblemDataLoaded] = useState(false)
+  const [activeTabView, setActiveTabView] =
+    useState<ActiveTabView>("loading")
+  const [activeTabId, setActiveTabId] = useState<number | null>(null)
 
   // Actual API loading state
   const [isLoading, setIsLoading] = useState(false)
@@ -82,7 +119,7 @@ function IndexPopup() {
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/api/question/review-options", {
+      .get(`${backendUrl}/api/question/review-options`, {
         withCredentials: true
       })
       .then((response) => {
@@ -116,35 +153,55 @@ function IndexPopup() {
         lastFocusedWindow: true
       })
 
-      if (!activeTab) return
-      if (!activeTab.id) return
+      if (!activeTab) {
+        setActiveTabView("unsupported")
+        return
+      }
+      if (activeTab.id === undefined || !activeTab.url) {
+        setActiveTabView("unsupported")
+        return
+      }
+
+      setActiveTabId(activeTab.id)
+      const activePlatform = getPlatformFromUrl(activeTab.url)
+
+      if (!activePlatform) {
+        setActiveTabView("unsupported")
+        return
+      }
+
+      setPlatform(activePlatform)
+
+      if (!isProblemPage(activeTab.url)) {
+        setActiveTabView("site")
+        return
+      }
 
       try {
         const problemData = await chrome.tabs.sendMessage(activeTab.id, {
           type: "GET_PROBLEM_DATA"
         })
 
-        if (problemData) {
+        if (problemData?.problemUrl) {
           setProblemName(problemData.title ?? "")
-          setProblemUrl(problemData.problemUrl ?? activeTab.url ?? "")
+          setProblemUrl(problemData.problemUrl)
           setPlatform(problemData.platform ?? "")
           setDifficulty(problemData.difficulty ?? "")
-
           setIsProblemDataLoaded(true)
-
+          setActiveTabView("problem")
           return
         }
+
+        setActiveTabView("error")
       } catch (error) {
         console.error("Could not read problem data from the active tab", error)
+        setActiveTabView("error")
       }
-
-      // Fallback
-      setProblemName(activeTab.title ?? "")
-      setProblemUrl(activeTab.url ?? "")
     }
 
     loadActiveTab().catch((error) => {
       console.error("Could not load the active tab", error)
+      setActiveTabView("unsupported")
     })
   }, [])
 
@@ -469,6 +526,59 @@ function IndexPopup() {
   // --------------------------------------------------
   // UI
   // --------------------------------------------------
+
+  if (activeTabView !== "problem") {
+    const openPlatform = (url: string) => {
+      chrome.tabs.create({ url }).catch((error) => {
+        console.error("Could not open the coding platform", error)
+      })
+    }
+
+    return (
+      <div className="plasmo-w-[340px] plasmo-bg-gradient-to-b plasmo-from-[#0c1017] plasmo-to-[#080a10] plasmo-p-5 plasmo-text-white">
+        <h1 className="plasmo-text-[15px] plasmo-font-semibold">Revise DSA</h1>
+        <p className="plasmo-mt-2 plasmo-text-[12px] plasmo-text-neutral-300">
+          {activeTabView === "loading"
+            ? "Checking the active tab..."
+            : activeTabView === "error"
+              ? "Refresh this problem tab, then open the extension again."
+              : activeTabView === "site"
+                ? "Open a problem page to save it to your revision sheet."
+                : "Open a problem on LeetCode or GeeksforGeeks to get started."}
+        </p>
+        {activeTabView === "error" && activeTabId !== null && (
+          <button
+            type="button"
+            onClick={() =>
+              chrome.tabs.reload(activeTabId).catch((error) => {
+                console.error("Could not refresh the active tab", error)
+              })
+            }
+            className="plasmo-mt-4 plasmo-w-full plasmo-rounded-lg plasmo-bg-white/10 plasmo-py-2 plasmo-text-[12px] plasmo-font-medium hover:plasmo-bg-white/15">
+            Refresh problem tab
+          </button>
+        )}
+        {activeTabView !== "loading" && (
+          <div className="plasmo-mt-4 plasmo-grid plasmo-grid-cols-2 plasmo-gap-2">
+            <button
+              type="button"
+              onClick={() => openPlatform("https://leetcode.com/problemset/")}
+              className="plasmo-rounded-lg plasmo-bg-cyan-400 plasmo-py-2 plasmo-text-[11px] plasmo-font-semibold plasmo-text-[#05070d]">
+              Open LeetCode
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                openPlatform("https://www.geeksforgeeks.org/problems/")
+              }
+              className="plasmo-rounded-lg plasmo-bg-cyan-400 plasmo-py-2 plasmo-text-[11px] plasmo-font-semibold plasmo-text-[#05070d]">
+              Open GFG
+            </button>
+          </div>
+        )}
+      </div>
+    )
+  }
 
   return (
     <form

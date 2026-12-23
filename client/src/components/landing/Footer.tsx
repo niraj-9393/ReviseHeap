@@ -1,8 +1,8 @@
 const Footer = () => {
   return (
-    <footer className="relative border-t border-zinc-900 py-8 text-center text-sm text-zinc-500">
-      © {new Date().getFullYear()} ReviseDSA.
-      Built for DSA learners.
+    <footer className="landing-footer">
+      <span>© {new Date().getFullYear()} <strong>ReviseHeap</strong></span>
+      <span>Built for the problems worth remembering.</span>
     </footer>
   );
 };

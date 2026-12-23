@@ -1,9 +1,5 @@
 import "dotenv/config";
-import express, {
-  type NextFunction,
-  type Request,
-  type Response,
-} from "express";
+import express from "express";
 import apiRouter from "./routes/index.js";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./utils/auth.js";
