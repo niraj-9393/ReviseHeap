@@ -50,8 +50,12 @@ flag for each saved problem and refreshes it when returning from the extension.
 Its "What did you learn?" column displays the note captured by the extension.
 
 After the PostgreSQL database is available, apply the Prisma migration from
-`server/` with `pnpm exec prisma migrate deploy`. From `server/`, run the
-priority calculation and queue policy tests with:
+`server/` with `pnpm exec prisma migrate deploy`. For hosted Postgres providers
+with pooled and direct connection strings, set `DIRECT_URL` to the direct
+connection string for Prisma migrations. The server runtime continues to use
+`DATABASE_URL`.
+
+From `server/`, run the priority calculation and queue policy tests with:
 
 ```powershell
 pnpm exec tsx --test src/services/rpsCalculate.test.ts src/features/revision-heap/queue-policy.test.ts
