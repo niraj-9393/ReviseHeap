@@ -220,7 +220,7 @@ function IndexPopup() {
 
       try {
         const response = await axios.post(
-          "http://localhost:5000/api/question/solved",
+          `${backendUrl}/api/question/solved`,
           {
             title: problemName,
             url: problemUrl
@@ -274,7 +274,7 @@ function IndexPopup() {
     setIsSavingRevisionFlag(true)
     try {
       await axios.patch(
-        "http://localhost:5000/api/question/revision-flags",
+        `${backendUrl}/api/question/revision-flags`,
         { questionId, [flag]: value },
         { withCredentials: true }
       )
@@ -300,7 +300,7 @@ function IndexPopup() {
     setIsFetchingTags(true)
 
     try {
-      const response = await axios.get("http://localhost:5000/api/tags", {
+      const response = await axios.get(`${backendUrl}/api/tags`, {
         withCredentials: true
       })
       const fetchedTags = Array.isArray(response.data.data)
@@ -347,7 +347,7 @@ function IndexPopup() {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/tags",
+        `${backendUrl}/api/tags`,
         { tagName: trimmedTag },
         { withCredentials: true }
       )
@@ -443,7 +443,7 @@ function IndexPopup() {
 
         const res = activeRevisionSessionId
           ? await axios.post(
-              "http://localhost:5000/api/revision-heap/submit",
+              `${backendUrl}/api/revision-heap/submit`,
               {
                 revisionSessionId: activeRevisionSessionId,
                 revisionExperience: revisionStatus,
@@ -452,7 +452,7 @@ function IndexPopup() {
               { withCredentials: true }
             )
           : await axios.post(
-              "http://localhost:5000/api/question/revision",
+              `${backendUrl}/api/question/revision`,
               data,
               { withCredentials: true }
             )
@@ -501,9 +501,11 @@ function IndexPopup() {
 
       console.log("Sending:", data)
 
-      const res = await axios.post("http://localhost:5000/api/question", data, {
-        withCredentials: true
-      })
+      const res = await axios.post(
+        `${backendUrl}/api/question`,
+        data,
+        { withCredentials: true }
+      )
 
       console.log("Added successfully:", res.data)
 
