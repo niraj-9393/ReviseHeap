@@ -21,6 +21,7 @@ app.use(
   }),
 );
 
+app.all("/api/auth/{*any}", toNodeHandler(auth));
 app.use(express.json());
 app.get("/", (_req, res) => {
   res.json({ message: "TypeScript server is running" });
@@ -34,7 +35,6 @@ app.get("/health", (_req, res) => {
     message: "ReviseHeap API is running",
   });
 });
-app.all("/api/auth/{*any}", toNodeHandler(auth));
 app.get("/all/user", alluser);
 
 
