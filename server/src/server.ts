@@ -13,6 +13,7 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173",
+      "https://revise-heap.vercel.app",
       "chrome-extension://fkbfodboipcbhldoamaaimkkbhljjljj",
     ],
     credentials: true,
@@ -26,10 +27,12 @@ app.get("/", (_req, res) => {
 });
 app.use("/api", apiRouter);
 app.get("/health", (_req, res) => {
-  console.log(_req);
   console.log("HEALTH API CALLED");
 
-  res.json({ status: "ok" });
+  res.status(200).json({
+    status: "ok",
+    message: "ReviseHeap API is running",
+  });
 });
 app.all("/api/auth/{*any}", toNodeHandler(auth));
 app.get("/all/user", alluser);

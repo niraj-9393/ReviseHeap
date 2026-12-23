@@ -6,6 +6,7 @@ export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
   trustedOrigins: [
     "http://localhost:5173",
+    "https://revise-heap.vercel.app",
     "chrome-extension://fkbfodboipcbhldoamaaimkkbhljjljj",
   ],
 
